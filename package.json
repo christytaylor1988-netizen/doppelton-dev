@@ -1,1 +1,1 @@
-{"name":"doppelton-dev","version":"0.1.0","private":true,"type":"module","scripts":{"test":"node tests/doppelton.test.js && node tests/development.test.js && node tests/scope.test.js && node tests/gesture.test.js && node tests/storage.test.js","stress":"node tests/stress.test.js"}}
+{"name":"doppelton-dev","version":"0.2.0","private":true,"type":"module","scripts":{"test":"node tests/doppelton.test.js && node tests/development.test.js && node tests/scope.test.js && node tests/gesture.test.js && node tests/storage.test.js","stress":"node tests/stress.test.js"}}

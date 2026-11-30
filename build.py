@@ -9,4 +9,4 @@ app=app.replace("ctx.audioWorklet.addModule('./tape-worklet.js')",'ctx.audioWork
 script='const workletURL=URL.createObjectURL(new Blob(['+json.dumps(worklet)+'],{type:"text/javascript"}));\n'+app
 html=(root/'index.template.html').read_text().replace('<link rel="stylesheet" href="style.css">','<style>'+(root/'style.css').read_text()+'</style>').replace('<script type="module" src="app.js"></script>','<script type="module">'+script+'</script>')
 (root/'index.html').write_text(html)
-print('Built DOPPELTON DEV V0.1:',len(html.encode()),'bytes')
+print('Built DOPPELTON V0.2 development:',len(html.encode()),'bytes')

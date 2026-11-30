@@ -1,11 +1,11 @@
-// Horizontal intent is required before a touch edits anything. Vertical gestures
-// remain native page scrolling; taps never jump a parameter to an arbitrary value.
-export function horizontalGesture(el,{begin,move,reset}){
+// Sliders retain horizontal intent for scrollable menus. Performance dials accept
+// horizontal or vertical drags; taps never jump to an arbitrary parameter value.
+export function horizontalGesture(el,{begin,move,reset,axis='horizontal'}){
  let drag=null,lastTap=0;
  el.addEventListener('pointerdown',e=>{if(e.button>0)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,locked:false,cancelled:false,state:begin?.(e)};});
  el.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId||drag.cancelled)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
-  if(!drag.locked){if(Math.max(Math.abs(dx),Math.abs(dy))<9)return;if(Math.abs(dy)>=Math.abs(dx)){drag.cancelled=true;return;}drag.locked=true;el.setPointerCapture(e.pointerId);}
-  if(e.cancelable)e.preventDefault();move(dx,drag.state,e);
+  if(!drag.locked){if(Math.max(Math.abs(dx),Math.abs(dy))<9)return;if(Math.abs(dy)>=Math.abs(dx)&&axis==='horizontal'){drag.cancelled=true;return;}drag.vertical=axis==='both'&&Math.abs(dy)>Math.abs(dx);drag.locked=true;el.setPointerCapture(e.pointerId);}
+  if(e.cancelable)e.preventDefault();move(drag.vertical?-dy:dx,drag.state,e);
  });
  const end=e=>{if(!drag||drag.id!==e.pointerId)return;if(!drag.locked&&!drag.cancelled&&reset){const now=performance.now();if(now-lastTap<330){reset();lastTap=0;}else lastTap=now;}if(el.hasPointerCapture(e.pointerId))el.releasePointerCapture(e.pointerId);drag=null;};
  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',()=>{drag=null;});
@@ -30,11 +30,11 @@ export function knob(parent,options){
  const label=document.createElement('div');label.className='dial-label';label.textContent=options.label;
  const range=document.createElement('div');range.className='slider-view';holder.append(dial,label,range);const slider=ruler(range,options);
  const update=()=>{slider.update();const v=Math.max(0,Math.min(1,options.get()));needle.style.transform=`rotate(${-135+v*270}deg)`;reading.textContent=options.format();dial.setAttribute('aria-valuenow',String(Math.round(v*10000)/100));dial.setAttribute('aria-valuetext',options.format());};
- horizontalGesture(dial,{begin:()=>({v:options.get(),width:Math.max(160,dial.getBoundingClientRect().width*1.8)}),move:(dx,s)=>{options.set(Math.max(0,Math.min(1,s.v+dx/s.width)));update();},reset:()=>{options.reset();update();}});
+ horizontalGesture(dial,{axis:'both',begin:()=>({v:options.get(),width:Math.max(160,dial.getBoundingClientRect().width*1.8)}),move:(dx,s)=>{options.set(Math.max(0,Math.min(1,s.v+dx/s.width)));update();},reset:()=>{options.reset();update();}});
  dial.onkeydown=e=>{const step=e.shiftKey?.001:.01;if(['ArrowLeft','ArrowDown','ArrowRight','ArrowUp','Home','End'].includes(e.key)){e.preventDefault();options.set(Math.max(0,Math.min(1,e.key==='Home'?0:e.key==='End'?1:options.get()+(e.key==='ArrowRight'||e.key==='ArrowUp'?step:-step))));update();}if(e.key==='0'){options.reset();update();}};
  update();return {update,wrap:holder,dial,rail:slider.rail};
 }
-export function wave(parent,{label,source,get,set,head=false}){
+export function wave(parent,{label,source,get,set,head=false,colour=null}){
  const box=document.createElement('div');box.className='wave';box.setAttribute('aria-label',label);
  const canvas=document.createElement('canvas');canvas.setAttribute('aria-hidden','true');const region=document.createElement('div');region.className='region';
  const handles={};for(const edge of ['start','end']){const b=document.createElement('button');b.className='handle '+edge;b.role='slider';b.setAttribute('aria-label',label+' '+edge);b.setAttribute('aria-valuemin','0');b.setAttribute('aria-valuemax','100');region.append(b);handles[edge]=b;}
@@ -44,6 +44,6 @@ export function wave(parent,{label,source,get,set,head=false}){
  const apply=(mode,v,orig)=>{let {start,end}=orig;const span=end-start;if(mode==='start')start=Math.max(0,Math.min(end-min(),v));else if(mode==='end')end=Math.max(start+min(),Math.min(1,v));else{start=Math.max(0,Math.min(1-span,v));end=start+span;}set({start,end});update();};
  horizontalGesture(box,{begin:e=>({p:{...get()},mode:e.target.classList.contains('handle')?(e.clientX<box.getBoundingClientRect().left+(get().start+get().end)*.5*box.getBoundingClientRect().width?'start':'end'):'move',width:box.getBoundingClientRect().width}),move:(dx,s)=>{if(source())apply(s.mode,s.p[s.mode==='end'?'end':'start']+dx/s.width,s.p);}});
  for(const edge of ['start','end'])handles[edge].onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();apply(edge,get()[edge]+(e.key==='ArrowRight'?1:-1)*(e.shiftKey?.001:.01),get());}};
- function draw(){const rect=box.getBoundingClientRect();if(!rect.width)return;const dpr=Math.min(devicePixelRatio||1,2);canvas.width=rect.width*dpr;canvas.height=rect.height*dpr;const g=canvas.getContext('2d');g.scale(dpr,dpr);g.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--fg');g.lineWidth=.75;g.beginPath();const s=source();if(s){const a=s.data[0],b=s.data[1];for(let x=0;x<rect.width;x++){let lo=0,hi=0;const step=Math.max(1,Math.floor(a.length/rect.width/6));for(let j=Math.floor(x*a.length/rect.width);j<Math.min(a.length,Math.ceil((x+1)*a.length/rect.width));j+=step){lo=Math.min(lo,a[j],b[j]);hi=Math.max(hi,a[j],b[j]);}g.moveTo(x,rect.height*(.5-hi*.46));g.lineTo(x,rect.height*(.5-lo*.46));}}else{g.moveTo(0,rect.height/2);g.lineTo(rect.width,rect.height/2);}g.stroke();update();}
+ function draw(){const rect=box.getBoundingClientRect();if(!rect.width)return;const dpr=Math.min(devicePixelRatio||1,2);canvas.width=rect.width*dpr;canvas.height=rect.height*dpr;const g=canvas.getContext('2d');g.scale(dpr,dpr);g.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue(colour===null?'--fg':'--wave-'+colour);g.lineWidth=.75;g.beginPath();const s=source();if(s){const a=s.data[0],b=s.data[1];for(let x=0;x<rect.width;x++){let lo=0,hi=0;const step=Math.max(1,Math.floor(a.length/rect.width/6));for(let j=Math.floor(x*a.length/rect.width);j<Math.min(a.length,Math.ceil((x+1)*a.length/rect.width));j+=step){lo=Math.min(lo,a[j],b[j]);hi=Math.max(hi,a[j],b[j]);}g.moveTo(x,rect.height*(.5-hi*.46));g.lineTo(x,rect.height*(.5-lo*.46));}}else{g.moveTo(0,rect.height/2);g.lineTo(rect.width,rect.height/2);}g.stroke();update();}
  update();return {box,draw,update,pointer};
 }

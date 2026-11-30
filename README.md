@@ -1,29 +1,21 @@
-# DOPPELTON DEV — LIE020
+# DOPPELTON — LIE020
 
-Independent development edition, V0.1, based on DOPPELTON V0.3. The stable instrument and its Render deployment are unchanged.
+Development edition V0.2. [Play the instrument](https://christytaylor1988-netizen.github.io/doppelton-dev/).
 
-Play: https://christytaylor1988-netizen.github.io/doppelton-dev/
+Three pages: channels, combined master effects, and Development Options. The two performance pages fit the available viewport. Their contextual controls do not enable, disable or reset the audio processors. All six master effects are immediately available and can run together; zero amount is neutral.
 
-Open DEVELOPMENT OPTIONS to reorder ten interface sections, adjust dial diameter, typography, outline and spacing, or reveal secondary controls. Changes apply during playback. The menus retain Helvetica. Preferences are saved in this browser independently of the stable edition.
+Development Options retain Helvetica and save locally: strips/rows, waveform placement, two/three controls per row, section order within each page, dial sizes, spacing, colours (including three waveform colours), fonts, scope modes and secondary-control visibility. Large size settings are capped by the available workspace. The default hides secondary controls and maximises the four core dials.
 
-By default, only two channels appear; pan and individual source selectors are hidden. Effects are inserted directly under SPEED and LENGTH. MUTE is a text control. Optional effect rings use complementary accents with at least 3:1 contrast against the chosen background; they can be disabled.
+The existing two-channel audio engine, pitch behaviour, reverse, mute, six effects, three-second source capture and destructive trim, local sample library, three-minute mix capture, and one-second playback fades are retained. No new effects. No changes to the stable instrument or Render.
 
-MASTER keeps I, II and I + II side by side at 25% / 25% / 50%, including narrow phones. The first two channels use compact controls and keep playing. Hiding the master preserves its effects. The master toggle is the reorderable Master controls section; the processing strip stays with the channels to retain this relationship.
+## Run locally
 
-PLAY and accepted/loaded samples fade in over one second; STOP fades out over one second. The envelope filter now uses relative source dynamics to drive a wider, smoothed sweep. It remains unchanged at zero amount. Existing pitch/time, echo, room, WOOZE, chopper, recording, destructive trim, samples, undo and mix export are retained.
+Double-click START.command on a Mac with Python 3, or run `python3 preview.py`. Use localhost or HTTPS for microphone access. `python3 build.py` generates the self-contained index.html; no external runtime dependencies or sample downloads are needed.
 
-## Local use and source
+With Node.js, `npm test` runs focused regression checks; `npm run stress` renders five minutes of extreme combined processing and checks a complete three-minute stereo recording. See VALIDATION.txt for current results and limitations.
 
-Double-click START.command on a Mac with Python 3, or run `python3 preview.py`. Open http://127.0.0.1:4328/ . Use HTTP/HTTPS for the microphone, not a file URL. `python3 build.py` rebuilds the self-contained index.html from the included source modules. No JavaScript dependencies or external samples are loaded.
+Samples and mixes stay in this browser on this device. DOWNLOAD WAV gives a portable backup. Appearance resets do not change the composition. Development storage is independent of the stable instrument, and existing V0.1 development sounds remain available.
 
-Run `npm test` with Node.js to run the focused checks; `npm run stress` renders five minutes of combined processing and verifies a three-minute final-output recording. The stress test writes a large WAV locally. No microphone audio is included in this repository.
+The repository and preview are publicly accessible; noindex/nofollow is included, but is not access control. This preview is not linked from the main website. Sample provenance remains in SAMPLE-LICENSES.txt and SAMPLE-MANIFEST.json.
 
-`make_samples.py` regenerates the sample library from original synthesis and the retained CC0 excerpts in source-recordings/. See SAMPLE-LICENSES.txt and SAMPLE-MANIFEST.json for provenance; synthesized source labels describe their character, not field recordings.
-
-## Storage and limitations
-
-Samples and mixes stay in this browser on this device. DEV uses separate storage keys and a separate database; stable saves are not automatically imported. DOWNLOAD WAV provides a portable backup. RESET LAYOUT and RESET APPEARANCE do not reset the composition. Dial diameter is an upper limit: dials fit their available strip width; compact master-focus channels retain their smaller controls.
-
-This repository and Pages preview are public and shareable without authentication. The instrument includes noindex/nofollow. It is not linked from the main website.
-
-Physical iPhone/Safari performance, real finger gestures, audio interruptions and subjective sound quality still need device testing. Active master pitch retains approximately 100 ms latency; extreme pitch and microscopic loops can add texture. The revised envelope detector has automated signal/dynamic checks, not a subjective listening guarantee. Read VALIDATION.txt for test results.
+Physical iPhone/Safari, touch hardware, interruptions and subjective sound quality require device testing. Extreme pitch shifts and tiny loops can produce texture; active master pitch retains its existing latency. Very short viewports necessarily limit dial diameter.
