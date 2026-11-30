@@ -6,3 +6,7 @@ handlers.pointerdown(evt(20,20));handlers.pointermove(evt(25,23));assert.equal(e
 handlers.pointerdown(evt(20,20));handlers.pointermove(evt(40,22));assert.equal(edits,1);assert.equal(captured.size,1);assert.ok(Math.abs(value-(.5+20/300))<1e-9);handlers.pointerup(evt(40,22));assert.equal(captured.size,0);
 handlers.pointerdown(evt(20,20));handlers.pointercancel(evt(20,20));handlers.pointermove(evt(100,20));assert.equal(edits,1);
 handlers.pointerdown(evt(20,20));handlers.pointerup(evt(20,20));handlers.pointerdown(evt(20,20));handlers.pointerup(evt(20,20));assert.ok(resets>=1);assert.equal(value,.5);console.log('PASS gesture threshold, vertical rejection, horizontal editing, release, cancellation, double tap');
+horizontalGesture(el,{axis:'both',begin:()=>.5,move:(delta,start)=>{value=start+delta/300;}});
+handlers.pointerdown(evt(100,100));handlers.pointermove(evt(102,70));assert.equal(value,.6);assert.equal(captured.size,1);handlers.pointerup(evt(102,70));assert.equal(captured.size,0);
+handlers.pointerdown(evt(100,100));handlers.pointermove(evt(70,102));assert.equal(value,.4);handlers.pointerup(evt(70,102));
+console.log('PASS performance dials lock horizontal or vertical intent without scrolling');
