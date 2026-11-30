@@ -1,0 +1,746 @@
+{
+  "eq": [
+    {
+      "band": 0,
+      "freq": 35,
+      "target": -12,
+      "measured": -11.976932520294874
+    },
+    {
+      "band": 0,
+      "freq": 35,
+      "target": 0,
+      "measured": 0
+    },
+    {
+      "band": 0,
+      "freq": 35,
+      "target": 12,
+      "measured": 11.976903433047461
+    },
+    {
+      "band": 1,
+      "freq": 1000,
+      "target": -12,
+      "measured": -11.999999998767654
+    },
+    {
+      "band": 1,
+      "freq": 1000,
+      "target": 0,
+      "measured": 0
+    },
+    {
+      "band": 1,
+      "freq": 1000,
+      "target": 12,
+      "measured": 11.999999998747445
+    },
+    {
+      "band": 2,
+      "freq": 16000,
+      "target": -12,
+      "measured": -11.990742382278487
+    },
+    {
+      "band": 2,
+      "freq": 16000,
+      "target": 0,
+      "measured": 0
+    },
+    {
+      "band": 2,
+      "freq": 16000,
+      "target": 12,
+      "measured": 11.990724393026147
+    }
+  ],
+  "distortion": [
+    {
+      "name": "YES",
+      "drive": 0,
+      "tone": 0,
+      "amount": 0.5,
+      "db": -0.26910800015754227,
+      "peak": 0.8580921483532964,
+      "relativeChange": 1.4891242695808387
+    },
+    {
+      "name": "YES",
+      "drive": 0,
+      "tone": 0,
+      "amount": 1,
+      "db": -0.8054522051372681,
+      "peak": 0.5955781192435957,
+      "relativeChange": 1.6655006567698758
+    },
+    {
+      "name": "YES",
+      "drive": 0,
+      "tone": 0.5,
+      "amount": 0.5,
+      "db": -0.1072052591333226,
+      "peak": 0.6670503202973415,
+      "relativeChange": 1.2021534231558872
+    },
+    {
+      "name": "YES",
+      "drive": 0,
+      "tone": 0.5,
+      "amount": 1,
+      "db": -0.30437042354843535,
+      "peak": 0.602696425473454,
+      "relativeChange": 1.230341065516844
+    },
+    {
+      "name": "YES",
+      "drive": 0,
+      "tone": 1,
+      "amount": 0.5,
+      "db": -0.10803068172639127,
+      "peak": 0.6688830512559416,
+      "relativeChange": 1.177152031892735
+    },
+    {
+      "name": "YES",
+      "drive": 0,
+      "tone": 1,
+      "amount": 1,
+      "db": -0.15957598027990771,
+      "peak": 0.6351513400068112,
+      "relativeChange": 1.1716440359732379
+    },
+    {
+      "name": "YES",
+      "drive": 0.5,
+      "tone": 0,
+      "amount": 0.5,
+      "db": -0.525653473448977,
+      "peak": 0.6986184777742639,
+      "relativeChange": 1.4557904732290592
+    },
+    {
+      "name": "YES",
+      "drive": 0.5,
+      "tone": 0,
+      "amount": 1,
+      "db": -1.3786041773697655,
+      "peak": 0.37007737533129403,
+      "relativeChange": 1.6153367239745098
+    },
+    {
+      "name": "YES",
+      "drive": 0.5,
+      "tone": 0.5,
+      "amount": 0.5,
+      "db": -0.3575938421828547,
+      "peak": 0.5651674865686088,
+      "relativeChange": 1.203453477225234
+    },
+    {
+      "name": "YES",
+      "drive": 0.5,
+      "tone": 0.5,
+      "amount": 1,
+      "db": -0.9905221134958457,
+      "peak": 0.2841906114829724,
+      "relativeChange": 1.2385326197089839
+    },
+    {
+      "name": "YES",
+      "drive": 0.5,
+      "tone": 1,
+      "amount": 0.5,
+      "db": -0.3192252729840928,
+      "peak": 0.5567737931364926,
+      "relativeChange": 1.156205900865882
+    },
+    {
+      "name": "YES",
+      "drive": 0.5,
+      "tone": 1,
+      "amount": 1,
+      "db": -0.8656134891754559,
+      "peak": 0.27384704450477215,
+      "relativeChange": 1.1445790519635757
+    },
+    {
+      "name": "YES",
+      "drive": 1,
+      "tone": 0,
+      "amount": 0.5,
+      "db": -0.5392693608284189,
+      "peak": 0.6930207443944876,
+      "relativeChange": 1.4513257942204763
+    },
+    {
+      "name": "YES",
+      "drive": 1,
+      "tone": 0,
+      "amount": 1,
+      "db": -1.447651589528616,
+      "peak": 0.3716867990313292,
+      "relativeChange": 1.6068419442916126
+    },
+    {
+      "name": "YES",
+      "drive": 1,
+      "tone": 0.5,
+      "amount": 0.5,
+      "db": -0.36472002602193054,
+      "peak": 0.5729587964551993,
+      "relativeChange": 1.2044788758419847
+    },
+    {
+      "name": "YES",
+      "drive": 1,
+      "tone": 0.5,
+      "amount": 1,
+      "db": -1.078163061101323,
+      "peak": 0.27034441151219646,
+      "relativeChange": 1.2386276274625312
+    },
+    {
+      "name": "YES",
+      "drive": 1,
+      "tone": 1,
+      "amount": 0.5,
+      "db": -0.31490655957927544,
+      "peak": 0.563360646171127,
+      "relativeChange": 1.1589443745063492
+    },
+    {
+      "name": "YES",
+      "drive": 1,
+      "tone": 1,
+      "amount": 1,
+      "db": -0.9607003089463394,
+      "peak": 0.25858747500083357,
+      "relativeChange": 1.1491441378215126
+    },
+    {
+      "name": "PIANO",
+      "drive": 0,
+      "tone": 0,
+      "amount": 0.5,
+      "db": -0.03818393513392218,
+      "peak": 0.7978073037654653,
+      "relativeChange": 1.6573190199437602
+    },
+    {
+      "name": "PIANO",
+      "drive": 0,
+      "tone": 0,
+      "amount": 1,
+      "db": -0.09702932147950498,
+      "peak": 0.7582649758109343,
+      "relativeChange": 1.9356596200121616
+    },
+    {
+      "name": "PIANO",
+      "drive": 0,
+      "tone": 0.5,
+      "amount": 0.5,
+      "db": -0.011845481014999382,
+      "peak": 0.7469660160156408,
+      "relativeChange": 1.2603378753465786
+    },
+    {
+      "name": "PIANO",
+      "drive": 0,
+      "tone": 0.5,
+      "amount": 1,
+      "db": -0.05899308168292448,
+      "peak": 0.6986244441772229,
+      "relativeChange": 1.3908485892850067
+    },
+    {
+      "name": "PIANO",
+      "drive": 0,
+      "tone": 1,
+      "amount": 0.5,
+      "db": -0.015399369266126822,
+      "peak": 0.7426941467369581,
+      "relativeChange": 1.1294035619201597
+    },
+    {
+      "name": "PIANO",
+      "drive": 0,
+      "tone": 1,
+      "amount": 1,
+      "db": -0.06311505587463406,
+      "peak": 0.6902213821008779,
+      "relativeChange": 1.1383670859513237
+    },
+    {
+      "name": "PIANO",
+      "drive": 0.5,
+      "tone": 0,
+      "amount": 0.5,
+      "db": -0.144958168260665,
+      "peak": 0.6752354315085682,
+      "relativeChange": 1.584493409784654
+    },
+    {
+      "name": "PIANO",
+      "drive": 0.5,
+      "tone": 0,
+      "amount": 1,
+      "db": -1.0117443762164822,
+      "peak": 0.5562805751081558,
+      "relativeChange": 1.8043677011127357
+    },
+    {
+      "name": "PIANO",
+      "drive": 0.5,
+      "tone": 0.5,
+      "amount": 0.5,
+      "db": -0.0689025652875422,
+      "peak": 0.6689430053267955,
+      "relativeChange": 1.2416277702357192
+    },
+    {
+      "name": "PIANO",
+      "drive": 0.5,
+      "tone": 0.5,
+      "amount": 1,
+      "db": -0.9915494162358128,
+      "peak": 0.35742322712279595,
+      "relativeChange": 1.3196831560261546
+    },
+    {
+      "name": "PIANO",
+      "drive": 0.5,
+      "tone": 1,
+      "amount": 0.5,
+      "db": -0.07134441287906124,
+      "peak": 0.6504447939968176,
+      "relativeChange": 1.1293425486397812
+    },
+    {
+      "name": "PIANO",
+      "drive": 0.5,
+      "tone": 1,
+      "amount": 1,
+      "db": -0.9735799427301628,
+      "peak": 0.3276959252886398,
+      "relativeChange": 1.1148749017476323
+    },
+    {
+      "name": "PIANO",
+      "drive": 1,
+      "tone": 0,
+      "amount": 0.5,
+      "db": -0.1490863435296564,
+      "peak": 0.6759939021749969,
+      "relativeChange": 1.5747058547803274
+    },
+    {
+      "name": "PIANO",
+      "drive": 1,
+      "tone": 0,
+      "amount": 1,
+      "db": -1.094656332464638,
+      "peak": 0.5617999626345447,
+      "relativeChange": 1.788481453000701
+    },
+    {
+      "name": "PIANO",
+      "drive": 1,
+      "tone": 0.5,
+      "amount": 0.5,
+      "db": -0.055747093735567174,
+      "peak": 0.671698641131432,
+      "relativeChange": 1.2407006132410898
+    },
+    {
+      "name": "PIANO",
+      "drive": 1,
+      "tone": 0.5,
+      "amount": 1,
+      "db": -1.077386012120939,
+      "peak": 0.3502109473534003,
+      "relativeChange": 1.3135866274006758
+    },
+    {
+      "name": "PIANO",
+      "drive": 1,
+      "tone": 1,
+      "amount": 0.5,
+      "db": -0.05534359888893884,
+      "peak": 0.6546392768556422,
+      "relativeChange": 1.131728147291721
+    },
+    {
+      "name": "PIANO",
+      "drive": 1,
+      "tone": 1,
+      "amount": 1,
+      "db": -1.0724241012125995,
+      "peak": 0.33593669787622027,
+      "relativeChange": 1.117574989504658
+    },
+    {
+      "name": "FOOTSTEPS",
+      "drive": 0,
+      "tone": 0,
+      "amount": 0.5,
+      "db": -0.09329160066981557,
+      "peak": 0.8325066382766225,
+      "relativeChange": 0.4878752930790149
+    },
+    {
+      "name": "FOOTSTEPS",
+      "drive": 0,
+      "tone": 0,
+      "amount": 1,
+      "db": 0.11578222099530358,
+      "peak": 0.7870773695976043,
+      "relativeChange": 0.5917117819262045
+    },
+    {
+      "name": "FOOTSTEPS",
+      "drive": 0,
+      "tone": 0.5,
+      "amount": 0.5,
+      "db": -0.19819144166472985,
+      "peak": 0.7787867344563006,
+      "relativeChange": 0.42782668690183984
+    },
+    {
+      "name": "FOOTSTEPS",
+      "drive": 0,
+      "tone": 0.5,
+      "amount": 1,
+      "db": -0.27228163415980755,
+      "peak": 0.705664872848701,
+      "relativeChange": 0.42543844736039116
+    },
+    {
+      "name": "FOOTSTEPS",
+      "drive": 0,
+      "tone": 1,
+      "amount": 0.5,
+      "db": -0.12129325928913043,
+      "peak": 0.7831075363125508,
+      "relativeChange": 0.4699334221211975
+    },
+    {
+      "name": "FOOTSTEPS",
+      "drive": 0,
+      "tone": 1,
+      "amount": 1,
+      "db": -0.2550171304391204,
+      "peak": 0.7099087251131759,
+      "relativeChange": 0.4691548791889087
+    },
+    {
+      "name": "FOOTSTEPS",
+      "drive": 0.5,
+      "tone": 0,
+      "amount": 0.5,
+      "db": 0.003693291342719519,
+      "peak": 0.5427628147397512,
+      "relativeChange": 0.6131394262930325
+    },
+    {
+      "name": "FOOTSTEPS",
+      "drive": 0.5,
+      "tone": 0,
+      "amount": 1,
+      "db": -0.3042128963532542,
+      "peak": 0.3813594248373566,
+      "relativeChange": 0.8403059072086834
+    },
+    {
+      "name": "FOOTSTEPS",
+      "drive": 0.5,
+      "tone": 0.5,
+      "amount": 0.5,
+      "db": 0.11062527056707816,
+      "peak": 0.5281638100020519,
+      "relativeChange": 0.6023348789800193
+    },
+    {
+      "name": "FOOTSTEPS",
+      "drive": 0.5,
+      "tone": 0.5,
+      "amount": 1,
+      "db": -0.24140751825928547,
+      "peak": 0.35604583577315196,
+      "relativeChange": 0.8163387595732945
+    },
+    {
+      "name": "FOOTSTEPS",
+      "drive": 0.5,
+      "tone": 1,
+      "amount": 0.5,
+      "db": 0.34974325360564584,
+      "peak": 0.522692028756494,
+      "relativeChange": 0.6610288262533329
+    },
+    {
+      "name": "FOOTSTEPS",
+      "drive": 0.5,
+      "tone": 1,
+      "amount": 1,
+      "db": 0.26481205295549104,
+      "peak": 0.3605540926880005,
+      "relativeChange": 0.9004971414493428
+    },
+    {
+      "name": "FOOTSTEPS",
+      "drive": 1,
+      "tone": 0,
+      "amount": 0.5,
+      "db": -0.04886646933963995,
+      "peak": 0.5258871870266726,
+      "relativeChange": 0.646758618792119
+    },
+    {
+      "name": "FOOTSTEPS",
+      "drive": 1,
+      "tone": 0,
+      "amount": 1,
+      "db": -0.7505734396960041,
+      "peak": 0.34615491399421416,
+      "relativeChange": 0.8946314562253406
+    },
+    {
+      "name": "FOOTSTEPS",
+      "drive": 1,
+      "tone": 0.5,
+      "amount": 0.5,
+      "db": 0.07545703268488373,
+      "peak": 0.5149127606897025,
+      "relativeChange": 0.640006234019094
+    },
+    {
+      "name": "FOOTSTEPS",
+      "drive": 1,
+      "tone": 0.5,
+      "amount": 1,
+      "db": -0.5097075876715979,
+      "peak": 0.3259377859576855,
+      "relativeChange": 0.8824306442107446
+    },
+    {
+      "name": "FOOTSTEPS",
+      "drive": 1,
+      "tone": 1,
+      "amount": 0.5,
+      "db": 0.33077917829067377,
+      "peak": 0.5091069875034571,
+      "relativeChange": 0.7008471753408789
+    },
+    {
+      "name": "FOOTSTEPS",
+      "drive": 1,
+      "tone": 1,
+      "amount": 1,
+      "db": 0.10041156013089587,
+      "peak": 0.34428576052515547,
+      "relativeChange": 0.9696567654596976
+    },
+    {
+      "name": "SOUL JAZZ CHORD",
+      "drive": 0,
+      "tone": 0,
+      "amount": 0.5,
+      "db": 0.004038125094633503,
+      "peak": 0.898133887244781,
+      "relativeChange": 0.7581172414746892
+    },
+    {
+      "name": "SOUL JAZZ CHORD",
+      "drive": 0,
+      "tone": 0,
+      "amount": 1,
+      "db": -0.054741334812570895,
+      "peak": 0.8221574210108892,
+      "relativeChange": 1.0749862396656857
+    },
+    {
+      "name": "SOUL JAZZ CHORD",
+      "drive": 0,
+      "tone": 0.5,
+      "amount": 0.5,
+      "db": -0.015465941973610498,
+      "peak": 0.8294798936829081,
+      "relativeChange": 0.5012802115153565
+    },
+    {
+      "name": "SOUL JAZZ CHORD",
+      "drive": 0,
+      "tone": 0.5,
+      "amount": 1,
+      "db": -0.059245097962822346,
+      "peak": 0.7596949037227531,
+      "relativeChange": 0.5654893554781333
+    },
+    {
+      "name": "SOUL JAZZ CHORD",
+      "drive": 0,
+      "tone": 1,
+      "amount": 0.5,
+      "db": -0.017972665020701606,
+      "peak": 0.8224788482853431,
+      "relativeChange": 0.4427598619194831
+    },
+    {
+      "name": "SOUL JAZZ CHORD",
+      "drive": 0,
+      "tone": 1,
+      "amount": 1,
+      "db": -0.06327253341321865,
+      "peak": 0.7508702251815201,
+      "relativeChange": 0.44784364683771494
+    },
+    {
+      "name": "SOUL JAZZ CHORD",
+      "drive": 0.5,
+      "tone": 0,
+      "amount": 0.5,
+      "db": -0.12439071880666566,
+      "peak": 0.816674361870368,
+      "relativeChange": 0.7494558416636472
+    },
+    {
+      "name": "SOUL JAZZ CHORD",
+      "drive": 0.5,
+      "tone": 0,
+      "amount": 1,
+      "db": -0.852033154826267,
+      "peak": 0.39957732501825144,
+      "relativeChange": 1.0739393559063932
+    },
+    {
+      "name": "SOUL JAZZ CHORD",
+      "drive": 0.5,
+      "tone": 0.5,
+      "amount": 0.5,
+      "db": -0.13362012655273936,
+      "peak": 0.7603615467726117,
+      "relativeChange": 0.5473350733055327
+    },
+    {
+      "name": "SOUL JAZZ CHORD",
+      "drive": 0.5,
+      "tone": 0.5,
+      "amount": 1,
+      "db": -0.8441727968152002,
+      "peak": 0.3214590984984602,
+      "relativeChange": 0.7142633149609693
+    },
+    {
+      "name": "SOUL JAZZ CHORD",
+      "drive": 0.5,
+      "tone": 1,
+      "amount": 0.5,
+      "db": -0.1356825068577462,
+      "peak": 0.7547337424742159,
+      "relativeChange": 0.5053857254352682
+    },
+    {
+      "name": "SOUL JAZZ CHORD",
+      "drive": 0.5,
+      "tone": 1,
+      "amount": 1,
+      "db": -0.8418408625014263,
+      "peak": 0.313531347876493,
+      "relativeChange": 0.6542133744818539
+    },
+    {
+      "name": "SOUL JAZZ CHORD",
+      "drive": 1,
+      "tone": 0,
+      "amount": 0.5,
+      "db": -0.08877098472892697,
+      "peak": 0.8382794452978964,
+      "relativeChange": 0.7484419792275294
+    },
+    {
+      "name": "SOUL JAZZ CHORD",
+      "drive": 1,
+      "tone": 0,
+      "amount": 1,
+      "db": -1.0041185610009256,
+      "peak": 0.37863080429600204,
+      "relativeChange": 1.0738428520195116
+    },
+    {
+      "name": "SOUL JAZZ CHORD",
+      "drive": 1,
+      "tone": 0.5,
+      "amount": 0.5,
+      "db": -0.09249782201382531,
+      "peak": 0.7898126584620027,
+      "relativeChange": 0.5586150685863026
+    },
+    {
+      "name": "SOUL JAZZ CHORD",
+      "drive": 1,
+      "tone": 0.5,
+      "amount": 1,
+      "db": -0.9929091273370236,
+      "peak": 0.3096559819602443,
+      "relativeChange": 0.7464412877055226
+    },
+    {
+      "name": "SOUL JAZZ CHORD",
+      "drive": 1,
+      "tone": 1,
+      "amount": 0.5,
+      "db": -0.09679062005804635,
+      "peak": 0.7842806082262213,
+      "relativeChange": 0.5222475656037825
+    },
+    {
+      "name": "SOUL JAZZ CHORD",
+      "drive": 1,
+      "tone": 1,
+      "amount": 1,
+      "db": -0.9868785026771101,
+      "peak": 0.3068522200186442,
+      "relativeChange": 0.7020276739334885
+    }
+  ],
+  "reverb": [
+    {
+      "type": "room",
+      "energy": 0.02653820992937916,
+      "early": 0.024196878229071683,
+      "late": 6.350951579716077e-10,
+      "centroid": 0.04439845715945267,
+      "peak": 0.06748378202259446
+    },
+    {
+      "type": "hall",
+      "energy": 0.006328263545711866,
+      "early": 0.0006906050654585677,
+      "late": 0.00014615034600611983,
+      "centroid": 0.2880853110312876,
+      "peak": 0.009964658613516073
+    },
+    {
+      "type": "spring",
+      "energy": 0.01704543077366296,
+      "early": 0.012028111969836329,
+      "late": 0.00000516021477123415,
+      "centroid": 0.1115496022480011,
+      "peak": 0.032060054386552725
+    }
+  ],
+  "harmonics": {
+    "lowDriveTHD": 0.003279311361377087,
+    "highDriveTHD": 0.4137383761154962
+  },
+  "alias": {
+    "relativeToNaiveDb": -19.710183682115137
+  },
+  "transients": {
+    "peak": 0.9451802897589979,
+    "jump": 0.3538719944768541
+  },
+  "tailAfterTypeSwitch": 0.0006591639985820394
+}
