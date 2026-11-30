@@ -5,7 +5,7 @@ import {ChannelFX,fxDefaults} from '../fx.js';
 const keys=Object.keys(SECTIONS),p=normaliseDevelopment({order:['transport','transport','unknown'],diameter:900,showPan:true});
 assert.equal(p.diameter,360);assert.equal(p.showPan,true);assert.equal(p.order.length,keys.length);assert.equal(new Set(p.order).size,keys.length);assert.equal(p.order[0],'transport');assert.deepEqual(normaliseDevelopment(null),DEV_DEFAULTS);
 assert.deepEqual(moveSection(keys,keys[0],-1),keys);const moved=moveSection(keys,'transport',-1);assert.equal(moved.indexOf('transport'),keys.indexOf('transport')-1);assert.deepEqual(moveSection(moved,'transport',1),keys);
-assert.deepEqual(DEV_DEFAULTS.order.filter(k=>GROUPS.header.includes(k)),['logo','scope-section','edition']);
+assert.deepEqual(DEV_DEFAULTS.order.filter(k=>GROUPS.header.includes(k)),['logo','edition']);
 for(const group of Object.values(GROUPS)){const order=DEV_DEFAULTS.order;assert.deepEqual(moveSection(order,group[0],-1),order);assert.deepEqual(moveSection(order,group.at(-1),1),order);const changed=moveSection(order,group[0],1);for(const key of order.filter(k=>!group.includes(k)))assert.equal(changed.indexOf(key),order.indexOf(key));}
 for(const bg of ['#f4f2eb','#050505','#207c70','#fadc75','#bd3666','#999999'])for(const fg of ['#171714','#f4f2eb','#534679'])for(const key of ['pitch','echo','reverb','wooze','filter','chopper'])assert.ok(contrastRatio(effectAccent(key,bg,fg),bg)>=3);
 assert.equal(new Set(['pitch','echo','reverb','wooze','filter','chopper'].map(k=>effectAccent(k,'#f4f2eb','#171714'))).size,6);
