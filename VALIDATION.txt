@@ -1,15 +1,55 @@
-DOPPELTON development V0.3 — 30 November 2026
+DOPPELTON development V0.3.1 — 30 November 2026
+Baseline: source 6d6376f; published V0.3 tree cc56a63. Baseline ZIP saved before edits.
 
-Automated: 50 core checks plus development, gesture, scope, storage, workspace and FX suites pass. Tests cover pitch/phase/pan, crossfades, one-second fades, neutral bypass, four chopper variations, independent routing, five-second capture/countdown exclusion, ambient-relative onset at three noise levels, 60ms pre-roll, destructive stereo cropping, exact bounce output, group mute, repeated source loads and gesture exclusion.
+Automated validation
+- Eight Node test files: existing pitch/speed/pan/reverse/fades, destructive trim,
+  storage, gestures, scope, preference migration, bounce routing and mix capture.
+- INSTANT and COUNTDOWN scheduled sample-exactly, including all-silent input.
+  Countdown: 3 quarter-note intervals at 80 BPM (2.25 s), not four rising counts.
+  Capture begins at GO and stops after exactly 240000 samples at 48 kHz.
+  Early STOP, CANCEL and exclusion of all preceding countdown frames passed.
+- EQ at -12/0/+12 dB: response within 0.1 dB at 35 Hz / 1 kHz / 16 kHz.
+  Shelf corners 180 Hz / 4 kHz; mid peak 1 kHz, Q .75. Exact neutral bypass.
+- Distortion: 72 combinations of DRIVE 0/.5/1, TONE 0/.5/1 and AMOUNT .5/1
+  on YES, PIANO, FOOTSTEPS and SOUL JAZZ CHORD. Post-settling RMS change
+  -1.45 to +0.35 dB; peak <0.90, measured before any safety limiter.
+  Distortion amount zero is exact bypass. Latency-aligned blend avoids phase
+  cancellation from its oversampling filters. Parameter-step test peak 0.946.
+- 440 Hz harmonic ratio rises from 0.0033 to 0.414 with DRIVE. Selected alias
+  components of a 9 kHz stress tone are 19.7 dB lower than naive saturation.
+  This is a controlled spectral comparison, not a claim of zero aliasing.
+- ROOM/HALL/SPRING impulse responses have different early/late energy and
+  decay profiles. Hall-to-spring switch retains the previous hall tail.
+- WOOZE unchanged: low/high modulation spread 0.088/47.48 cents and output
+  changes +0.06/-0.04 dB on the test tone.
+- Five-minute offline stress: four source readers, all seven master effects,
+  reverb type changes, extreme pitch/reverse/5 ms loops, mutes and removals.
+  Complete 180-second stereo mix matches output PCM exactly; no non-finite
+  samples or output overload. Peak 0.752 at 80% master volume. Details in
+  tests/stress-results.json. Median block 0.406 ms, p99 1.525 ms against a
+  2.667 ms block. 278/112500 host-timed blocks exceeded that deadline;
+  this offline test does not establish real-time iPhone performance.
 
-GAIN: speech, piano, footsteps and layered chord at 20/60/100%; measured RMS difference -0.75 to +1.62 dB, all finite. First-order antiderivative antialiasing; this reduces rather than eliminates aliasing at aggressive drive. WOOZE: 440Hz tone pitch spread 0.09 cents at 10%, 47.48 cents at 100%, full-setting RMS -0.04 dB. Filter: responsive sweeps on 5/20/100/400ms repetitions; shared stereo detector, modest resonance. Neutral all-effects chain is bit-exact bypass. Rapid combined effect automation test maximum sample step 0.047 on smooth low-level tones. These measurements do not establish subjective musical quality or universal absence of clicks.
+Chrome UI validation
+- 320x480 and 375x548 viewport emulation, ROWS/STRIPS, individual/stacked
+  waveforms, persistent selectors, slider mode, always-vertical EQ, nav.
+- ROWS at 375x548: waveform edges exactly match outer dial edges;
+  above/below gaps both 19.5 px for I/II and 19.25 px for III/IV.
+- Local generated microphone-stream fixture: INSTANT and COUNTDOWN/beeps,
+  five-second review, LISTEN, trim to three seconds, named SAVE SAMPLE,
+  USE SAMPLE, full-width regenerated waveforms, cancellation retaining the
+  accepted composition. Saved source is accessible after reload.
+- Live DSP sample playback, simultaneous EQ/distortion/reverb, switching
+  effects/pages, bounce acceptance into III/IV, mixer, short named mix recording
+  and saved mix listing passed; no browser JavaScript errors observed.
+- Existing colour preference migration preserves old filter/gain ring colours
+  under EQ/DISTORTION. No stable website files or settings were modified.
 
-Stress: 300 seconds / 14,400,000 frames, four simultaneous loops with extreme short/reverse/pitch controls and seven master effects. Finite output, peak 0.5194, RMS 0.1177; complete 180-second stereo recording (34,560,000 PCM bytes) matched final output exactly. Offline host callback median 0.33ms, p99 1.43ms, p999 4.11ms; 256 of 112,500 callbacks exceeded the nominal 2.67ms deadline, including host scheduling pauses. This is not an iPhone real-time guarantee. Correlation search is bounded to half of short-loop length to avoid redundant search over repeated periods. Source memory is bounded; no additional per-channel FX chains.
-
-Chrome: sample audition/load, five-page navigation, core and master controls, simultaneous WOOZE/filter/GAIN values retained when switching selectors, bounce capture/review/trim/use, paired III/IV, mixer fader, group mute, UNDO, named sample storage and named mix storage passed. Actual browser WAV export verified: stereo 44.1kHz, 472064 frames, 10.7044 seconds, 1,888,300 bytes. Download observer timed out, but the exported file was recovered and verified locally. No application console errors during checks.
-
-Responsive Chrome checks at 320x480, 375x548 and 375x640; rows/strips, individual/stacked waveforms, two/three dial preference, DIALS/SLIDERS, saved FX colour surviving reload, selected effects and compact navigation inspected. Performance pages use overflow-hidden and fixed visualViewport height; invisible touch padding can extend 1–2 pixels beyond section boxes. Physical touch gestures and actual iPhone safe-area behaviour remain unverified. Very short viewports constrain dial size.
-
-Microphone preparation and cancellation tested; the permission request remained pending in the background browser, so it was cancelled. Live microphone permission acceptance, speech onset/ambient handling, speaker beep reverberation and iOS audio interruptions remain device tests. Synthetic capture verifies that countdown samples do not enter pre-roll. Count-in ends about 0.68 seconds before detection opens, but extremely reverberant physical rooms may need headphones.
-
-Stable christytaylor.co.uk and other projects were not modified. V0.2 baseline and Stages A/B are preserved with full Git recovery; Stage C has a complete backup and Mac launcher.
+Unverified / practical limits
+Physical iPhone/Safari, real microphone permission prompts and room acoustics,
+headphone/speaker listening, subjective musical quality, background interruptions,
+and actual iPhone CPU/battery performance remain unverified. Chrome's real
+microphone prompt remained pending; it was cancelled, then UI recording was
+verified using a generated local stream. No personal recording was uploaded.
+Very short loops/extreme pitch shifts retain the existing time-stretch texture.
+Reverb/distortion quality is supported by objective tests, not a listening claim.
