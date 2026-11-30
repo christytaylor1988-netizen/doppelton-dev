@@ -1,0 +1,35 @@
+{
+  "secondsRendered": 300,
+  "sampleRate": 48000,
+  "frames": 14400000,
+  "wallSeconds": 31.704674958,
+  "callbackMs": {
+    "median": 0.23187499999949068,
+    "p99": 0.8037079999994603,
+    "p999": 1.9124579999988782,
+    "max": 20.561875000001237,
+    "overDeadline": 56,
+    "deadline": 2.6666666666666665
+  },
+  "peak": 0.7520000338554382,
+  "dcMean": -0.0000012755017976821876,
+  "rms": 0.1991924208369784,
+  "mixFrames": 8640000,
+  "mixBytes": 34560000,
+  "pcmMismatch": 0,
+  "heapFirst": {
+    "rss": 79265792,
+    "heapTotal": 17891328,
+    "heapUsed": 12846928,
+    "external": 12481509,
+    "arrayBuffers": 4566711
+  },
+  "heapLast": {
+    "rss": 137723904,
+    "heapTotal": 87441408,
+    "heapUsed": 40822672,
+    "external": 11917929,
+    "arrayBuffers": 4003091
+  },
+  "note": "Offline Node stress; two loops plus all six FX on each and master, extreme 5ms reverse/pitch, all patterns, removals. Does not establish physical iPhone real-time performance."
+}

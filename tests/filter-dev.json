@@ -1,0 +1,254 @@
+[
+  {
+    "name": "YES",
+    "relativeDifference": 0.8133493435643032,
+    "levelDb": -1.3185052960684138,
+    "cutoffMin": 140.8096478003066,
+    "cutoffMax": 4625.414249047681
+  },
+  {
+    "name": "NO",
+    "relativeDifference": 0.570306299212299,
+    "levelDb": -0.21535606384208592,
+    "cutoffMin": 140.06843101585906,
+    "cutoffMax": 4845.163469893798
+  },
+  {
+    "name": "HUM",
+    "relativeDifference": 0.6774560251123214,
+    "levelDb": -0.5898785122100907,
+    "cutoffMin": 144.00395703053363,
+    "cutoffMax": 1046.183183387387
+  },
+  {
+    "name": "BATHROOM GHOST",
+    "relativeDifference": 0.9840298507248475,
+    "levelDb": -1.393022514390462,
+    "cutoffMin": 140.00000000000026,
+    "cutoffMax": 5199.996244604864
+  },
+  {
+    "name": "CHOIR AH",
+    "relativeDifference": 1.172976683596986,
+    "levelDb": -2.425232554933796,
+    "cutoffMin": 140.61905484153064,
+    "cutoffMax": 1520.5097169289174
+  },
+  {
+    "name": "PIANO",
+    "relativeDifference": 0.9152630394124915,
+    "levelDb": -1.2935291819006611,
+    "cutoffMin": 175.00827284542785,
+    "cutoffMax": 4990.97853372394
+  },
+  {
+    "name": "CELLO",
+    "relativeDifference": 0.5149848648953197,
+    "levelDb": 0.05930444423818097,
+    "cutoffMin": 140.06637707788525,
+    "cutoffMax": 799.9358701824493
+  },
+  {
+    "name": "SWEET XYLOPHONE",
+    "relativeDifference": 0.7722335463015738,
+    "levelDb": -0.9401286671309627,
+    "cutoffMin": 140.00000000000026,
+    "cutoffMax": 5199.480278869175
+  },
+  {
+    "name": "VIBRAPHONE",
+    "relativeDifference": 0.8840906336386485,
+    "levelDb": -0.2502572691826809,
+    "cutoffMin": 175.61597769129168,
+    "cutoffMax": 2352.0225301022238
+  },
+  {
+    "name": "HARP GLISSANDO",
+    "relativeDifference": 0.8064012209354953,
+    "levelDb": -0.7852529606978415,
+    "cutoffMin": 140.00000000026554,
+    "cutoffMax": 4469.634136981537
+  },
+  {
+    "name": "SOUL JAZZ CHORD",
+    "relativeDifference": 0.4611474227206274,
+    "levelDb": 0.06083411885407218,
+    "cutoffMin": 232.19540032934944,
+    "cutoffMax": 5199.998089531386
+  },
+  {
+    "name": "BASSLINE",
+    "relativeDifference": 0.21376268025054074,
+    "levelDb": -0.01657807380859944,
+    "cutoffMin": 140.00000000000026,
+    "cutoffMax": 5169.13550468289
+  },
+  {
+    "name": "GLASS CHIME",
+    "relativeDifference": 1.0067601602855105,
+    "levelDb": -3.4221769120474246,
+    "cutoffMin": 206.3184624567352,
+    "cutoffMax": 5199.051086388247
+  },
+  {
+    "name": "DRONE",
+    "relativeDifference": 0.15635433058063525,
+    "levelDb": 0.03481834222919601,
+    "cutoffMin": 538.5503386313126,
+    "cutoffMax": 777.9412634327904
+  },
+  {
+    "name": "SIREN",
+    "relativeDifference": 1.26590908039327,
+    "levelDb": -5.389219159411517,
+    "cutoffMin": 388.0559310148514,
+    "cutoffMax": 402.8002693040148
+  },
+  {
+    "name": "METAL",
+    "relativeDifference": 0.8334408601905333,
+    "levelDb": -1.0713112211321936,
+    "cutoffMin": 196.48983369694193,
+    "cutoffMax": 5199.394064116746
+  },
+  {
+    "name": "WOOD",
+    "relativeDifference": 0.2846079846706037,
+    "levelDb": -0.09043732123985451,
+    "cutoffMin": 140.00000000000026,
+    "cutoffMax": 5199.777081718067
+  },
+  {
+    "name": "GLASS",
+    "relativeDifference": 1.0874491288391666,
+    "levelDb": -4.069714333967339,
+    "cutoffMin": 260.23331567973673,
+    "cutoffMax": 3309.532753660293
+  },
+  {
+    "name": "GUNFIRE",
+    "relativeDifference": 0.8596007562526717,
+    "levelDb": -2.9510410001488485,
+    "cutoffMin": 140.00000000000776,
+    "cutoffMax": 5198.063893057454
+  },
+  {
+    "name": "BLAST",
+    "relativeDifference": 0.39406230376203283,
+    "levelDb": -0.23474385741292667,
+    "cutoffMin": 140.00000000000026,
+    "cutoffMax": 5199.9974730235
+  },
+  {
+    "name": "BIRDS",
+    "relativeDifference": 1.1565755523869732,
+    "levelDb": -12.921771379075814,
+    "cutoffMin": 142.4990800007322,
+    "cutoffMax": 1679.2105693181006
+  },
+  {
+    "name": "PAPER",
+    "relativeDifference": 0.8507376201252441,
+    "levelDb": -1.197891800339187,
+    "cutoffMin": 140.0000000000065,
+    "cutoffMax": 5199.680830180272
+  },
+  {
+    "name": "RAIN",
+    "relativeDifference": 1.0749255298687566,
+    "levelDb": -13.153052163605118,
+    "cutoffMin": 410.8244155646157,
+    "cutoffMax": 1169.315947607125
+  },
+  {
+    "name": "FOOTSTEPS",
+    "relativeDifference": 0.4424560171946277,
+    "levelDb": -0.7333365286655691,
+    "cutoffMin": 140.00000000016817,
+    "cutoffMax": 5198.801916553367
+  },
+  {
+    "name": "ANGRY KETTLE",
+    "relativeDifference": 1.052733111497071,
+    "levelDb": -17.69030024740485,
+    "cutoffMin": 535.3934050079145,
+    "cutoffMax": 643.663957085736
+  },
+  {
+    "name": "WEIRD DOOR",
+    "relativeDifference": 0.5256610313095672,
+    "levelDb": -0.065686112760802,
+    "cutoffMin": 287.0073544101081,
+    "cutoffMax": 4840.426160096064
+  },
+  {
+    "name": "CAR INDICATOR",
+    "relativeDifference": 0.5838203609915008,
+    "levelDb": -0.5941473531063739,
+    "cutoffMin": 140.00002408403483,
+    "cutoffMax": 5192.436796063375
+  },
+  {
+    "name": "MACHINE BLOOP",
+    "relativeDifference": 0.4515145719053313,
+    "levelDb": -0.2836250374614999,
+    "cutoffMin": 140.00000010054833,
+    "cutoffMax": 5190.493009786805
+  },
+  {
+    "name": "PRINTING PRESS",
+    "relativeDifference": 0.5813698037704241,
+    "levelDb": -0.5767483856534418,
+    "cutoffMin": 140.03241321883405,
+    "cutoffMax": 3715.445106427115
+  },
+  {
+    "name": "CONTACTLESS BLEEP",
+    "relativeDifference": 1.1919201750679613,
+    "levelDb": -3.530221728161986,
+    "cutoffMin": 140.07841599999293,
+    "cutoffMax": 2440.1964654580643
+  },
+  {
+    "name": "SELF CHECKOUT",
+    "relativeDifference": 1.2510783420551401,
+    "levelDb": -4.576007401229479,
+    "cutoffMin": 140.00088504348633,
+    "cutoffMax": 2179.33390822494
+  },
+  {
+    "name": "PHONE VIBRATION",
+    "relativeDifference": 0.3413252596426933,
+    "levelDb": -0.19611826700313914,
+    "cutoffMin": 140.00000000013293,
+    "cutoffMax": 5144.690205076746
+  },
+  {
+    "name": "AIR FRYER DONE",
+    "relativeDifference": 1.036519956012964,
+    "levelDb": -1.9791389987767138,
+    "cutoffMin": 140.00000000000026,
+    "cutoffMax": 5187.151676926116
+  },
+  {
+    "name": "BARCODE SCANNER",
+    "relativeDifference": 0.8228724656012939,
+    "levelDb": -0.46401666251090024,
+    "cutoffMin": 191.89284795129274,
+    "cutoffMax": 5199.264569672961
+  },
+  {
+    "name": "AUTOMATIC DOOR",
+    "relativeDifference": 0.6576311366110429,
+    "levelDb": -0.8822929083281257,
+    "cutoffMin": 175.34344197545056,
+    "cutoffMax": 1372.1528887999425
+  },
+  {
+    "name": "WASHING MACHINE DONE",
+    "relativeDifference": 1.000169003975077,
+    "levelDb": -0.6237723259555101,
+    "cutoffMin": 140.00000000000026,
+    "cutoffMax": 5198.153428196253
+  }
+]

@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {normaliseDevelopment,DEV_DEFAULTS,DEV_KEY,SECTIONS,moveSection,effectAccent,contrastRatio} from '../development.js';
+import {ChannelFX,fxDefaults} from '../fx.js';
+const keys=Object.keys(SECTIONS),p=normaliseDevelopment({order:['transport','transport','unknown'],diameter:900,showPan:true});
+assert.equal(p.diameter,360);assert.equal(p.showPan,true);assert.equal(p.order.length,10);assert.equal(new Set(p.order).size,10);assert.equal(p.order[0],'transport');assert.deepEqual(normaliseDevelopment(null),DEV_DEFAULTS);
+assert.deepEqual(moveSection(keys,keys[0],-1),keys);const moved=moveSection(keys,'transport',-1);assert.equal(moved.indexOf('transport'),keys.indexOf('transport')-1);assert.deepEqual(moveSection(moved,'transport',1),keys);
+for(const bg of ['#f4f2eb','#050505','#207c70','#fadc75','#bd3666','#999999'])for(const fg of ['#171714','#f4f2eb','#534679'])for(const key of ['pitch','echo','reverb','wooze','filter','chopper'])assert.ok(contrastRatio(effectAccent(key,bg,fg),bg)>=3);
+assert.equal(new Set(['pitch','echo','reverb','wooze','filter','chopper'].map(k=>effectAccent(k,'#f4f2eb','#171714'))).size,6);
+console.log('PASS layout normalisation, order boundaries and reversal, size limits, six accents with >=3:1 contrast across 18 custom palettes');
+const results=JSON.parse(fs.readFileSync(new URL('filter-dev.json',import.meta.url))),old=JSON.parse(fs.readFileSync(new URL('filter-baseline.json',import.meta.url)));
+for(const name of ['PIANO','HUM','YES','BASSLINE','ANGRY KETTLE']){const a=results.find(x=>x.name===name),b=old.find(x=>x.name===name);assert.ok(a.relativeDifference>b.relativeDifference*1.5);assert.ok(a.cutoffMin<b.cutoffMin/2);}
+for(const amp of [.006,.06,.6]){const rate=48000,c=new ChannelFX(rate);c.set({...fxDefaults(),effects:['filter'],filter:1});let min=1e9,max=0,peak=0;for(let i=0;i<rate*3;i++){if(i%128===0)c.block();const t=i/rate,env=Math.exp(-(t%.4)*14),x=amp*env*(Math.sin(2*Math.PI*180*t)+.3*Math.sin(2*Math.PI*2200*t));c.tick(x,-x);assert.ok(Number.isFinite(c.left));assert.ok(Math.abs(c.left+c.right)<1e-9);peak=Math.max(peak,Math.abs(c.left));if(i>rate){min=Math.min(min,c.filterHz);max=Math.max(max,c.filterHz);}}assert.ok(max/min>4);assert.ok(peak<amp*1.6);console.log('PASS adaptive envelope dynamics / stereo / bounded resonance at amplitude',amp,'range',min.toFixed(0),max.toFixed(0));}
+for(const duration of [.005,.02,.1]){const rate=48000,c=new ChannelFX(rate);c.set({...fxDefaults(),effects:['filter'],filter:1});let diff=0,dry=0;for(let i=0;i<rate;i++){if(i%128===0)c.block();const x=.2*Math.sin(2*Math.PI*180*i/rate)+.1*Math.sin(2*Math.PI*(1/duration)*i/rate);c.tick(x,x);if(i>rate/2){diff+=(c.left-x)**2;dry+=x*x;}}assert.ok(Math.sqrt(diff/dry)>.15);}
+console.log('PASS clearly changed filter response on five recorded/modelled sources and 5/20/100ms loops');
+const app=fs.readFileSync(new URL('../app.js',import.meta.url),'utf8'),storage=fs.readFileSync(new URL('../storage.js',import.meta.url),'utf8'),css=fs.readFileSync(new URL('../style.css',import.meta.url),'utf8');assert.ok(app.includes("'doppelton-dev-instrument-v1'"));assert.ok(!app.includes("'loopool-preferences'"));assert.ok(storage.includes("'doppelton-dev-v01'"));assert.ok(DEV_KEY.startsWith('doppelton-dev-'));assert.ok(!app.includes('mute-slash'));assert.ok(css.includes('grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2fr)'));
+console.log('PASS independent DEV persistence, text mute and 25/25/50 master definition');
