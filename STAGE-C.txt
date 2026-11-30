@@ -1,0 +1,4 @@
+V0.3 Stage C: compensated GAIN saturation; smooth tremolo variation I; seven saved FX colour pickers and independent reset; scope height and expanded page hierarchy; repaired WOOZE and envelope response; bounded correlation search on tiny loops. All existing source/playback algorithms retained.
+WOOZE reference inspected read-only: MIDIum V0.3.3 woozyChorus, two slow independent stereo modulation rates. DOPPELTON uses a stronger continuous high-end range and warm interpolation, with no amplitude modulation.
+Filter root causes: 6ms attack/90ms release smoothed away short-loop dynamics; relative mapping could pin sustained inputs into a narrow dark band. Faster 0.7ms/9ms detector, slower source-level reference, smoothed 170–7000Hz range and modest level-compensated resonance. Both effects bypass exactly at neutral.
+See VALIDATION.txt and tests/*-results.json. Physical iPhone, microphone acoustics and subjective listening remain unverified.

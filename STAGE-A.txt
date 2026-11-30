@@ -1,0 +1,2 @@
+V0.3 Stage A: five-page shell, full-width scope, outline buttons, SVG navigation and gesture exclusion; core-only channels and PITCH FOLLOW. Individual channel FX no longer allocated or processed. Bounce and mixer pages intentionally dormant until Stage B.
+Verified: 49 audio/source checks; development, gesture, scope and storage suites. Chrome 375x640 sample audition/use, playback and page changes, no console errors; channel page 525px client/scroll height, 114px dials. No physical iPhone test.

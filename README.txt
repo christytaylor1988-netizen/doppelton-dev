@@ -1,8 +1,4 @@
-DOPPELTON — LIE020
-Development V0.2
-
-Double-click START.command on a Mac with Python 3.
-Channels, master effects and development options use three bottom symbols.
-Performance pages fit the available viewport. Settings may scroll.
-Saved samples and mixes stay in the existing development browser database.
-Read README.md and VALIDATION.txt for recovery and testing details.
+DOPPELTON — LIE020 — development V0.3
+Double-click START.command for the Mac preview (Python 3 required).
+Open https://christytaylor1988-netizen.github.io/doppelton-dev/ on iPhone.
+README.md describes controls and recovery. VALIDATION.txt records actual tests and limitations.

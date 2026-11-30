@@ -25,7 +25,7 @@ export class Tape {
  resetGrains(){this.hop=Math.round(this.rate*.02);this.age=0;this.a=this.b=this.p.phase;}
  weight(){return .5-.5*Math.cos(Math.PI*this.age/this.hop);}
  align(){
-  const nominal=this.p.phase,q=this.q,span=Math.round(this.rate*.010),stride=Math.max(1,Math.round(this.rate*.0005));
+  const nominal=this.p.phase,q=this.q,span=Math.max(1,Math.min(Math.round(this.rate*.010),Math.floor((this.p.end-this.p.start)*this.data[0].length*.5))),stride=Math.max(1,Math.round(this.rate*.0005));
   // Stereo channels stay phase locked. Analyse whichever side has more energy.
   let channel=0,e0=0,e1=0;for(let j=0;j<24;j++){const x=this.a+j*this.hop/24*q;e0+=this.sample(0,this.p,x)**2;e1+=this.sample(1,this.p,x)**2;}if(e1>e0)channel=1;
   if(Math.max(e0,e1)<1e-10)return nominal;

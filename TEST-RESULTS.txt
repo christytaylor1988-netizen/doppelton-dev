@@ -1,7 +1,71 @@
-DOPPELTON development V0.2
-49 audio/data regression checks passed.
-Grouped layout, accent, filter and isolation checks passed.
-Scope, horizontal/vertical dial gestures and storage suites passed.
-300-second combined-effects stress passed; exact 180-second output recording verified.
-Live 375x620 and 320x480 browser workflows checked.
-Details and unverified items: VALIDATION.txt and tests/stress-results.json.
+PASS speed curve 0.25
+PASS speed curve 0.9
+PASS speed curve 0.99999
+PASS speed curve 1
+PASS speed curve 1.00001
+PASS speed curve 1.8
+PASS speed curve 2
+PASS fine speed around unity
+PASS centre-sensitive pitch mapping and full range
+PASS existing pitch algorithm 220Hz
+PASS existing pitch algorithm 440Hz
+PASS existing pitch algorithm 110Hz
+PASS existing pitch algorithm 440Hz
+PASS pitch does not alter phase rate
+PASS pan survives loop, speed, pitch, reverse and sync
+PASS existing trim/reverse crossfade bounded
+PASS all added effects at neutral are exact bypass false
+PASS neutral chain skips DSP false
+PASS all added effects at neutral are exact bypass true
+PASS neutral chain skips DSP true
+PASS master pitch preserves separate stereo and octave -12 = 110.0
+PASS master pitch preserves separate stereo and octave 12 = 440.0
+PASS smooth stereo chopper 0
+PASS smooth stereo chopper 1
+PASS smooth stereo chopper 2
+PASS smooth stereo chopper 3
+PASS four distinct rhythmic patterns
+PASS removed effect fades to exact bypass wooze
+PASS removed effect fades to exact bypass filter
+PASS removed effect fades to exact bypass chopper
+PASS removed effect fades to exact bypass reverb
+PASS removed effect fades to exact bypass echo
+PASS removed effect fades to exact bypass pitch
+PASS removed effect fades to exact bypass gain
+PASS destructive stereo/raw crop exactly one second
+PASS undo original remains immutable
+PASS 180-second stereo WAV length
+PASS four bounded loops and one master processor
+PASS extra loop loads ignored
+PASS PLAY reaches unity after one second
+PASS STOP reaches zero after one second
+PASS automatic source load synchronised with fade
+PASS independent FOLLOW and FIXED survive sync
+PASS channel I FX cannot process channel II audio
+PASS master chain processes combined output
+PASS five-second microphone capture excludes all countdown frames
+PASS existing sample library preserved
+PASS unrequested extra loop creation and GLIDE remain absent
+PASS saved source uses cropped data
+PASS four counts at 80 BPM
+RESULT 50 checks passed
+PASS layout normalisation, order boundaries and reversal, size limits, six accents with >=3:1 contrast across 18 custom palettes
+PASS adaptive envelope dynamics / stereo / bounded resonance at amplitude 0.006 range 170 7000
+PASS adaptive envelope dynamics / stereo / bounded resonance at amplitude 0.06 range 170 7000
+PASS adaptive envelope dynamics / stereo / bounded resonance at amplitude 0.6 range 170 7000
+PASS clearly changed filter response on five recorded/modelled sources and 5/20/100ms loops
+PASS independent DEV persistence, text mute, dedicated master workspace and view-only navigation
+PASS gesture threshold, vertical rejection, horizontal editing, release, cancellation, double tap
+PASS performance dials lock horizontal or vertical intent without scrolling
+PASS visual gain reveals quiet details, smooth attack/release, no clipping, silent baseline, input unchanged
+PASS transaction completion, reversible source/trim storage, rename, quota rejection, retained source, delete and connection cleanup
+PASS ambient-relative detection at three noise levels, <10ms onset and 60ms stereo pre-roll
+PASS exact five-second internal stereo capture after all master effects; overall volume applied once
+PASS III/IV paired heads, original state retained, reversible group mute, baked bounce bypasses master FX
+PASS destructive stereo cropping and repeated sample loads keep playback audible
+PASS horizontal workspace swipe, control exclusion and vertical-scroll exclusion
+PASS compensated GAIN across speech, piano, acoustic footsteps and a layered chord; <2.6dB RMS change
+PASS WOOZE subtle-to-transformative pitch motion, independent stereo and bounded level
+PASS responsive resonant filtering on 5/20/100/400ms repeats, finite bounded peaks
+PASS seven neutral effects exact bypass; smooth tremolo I, custom colour contrast and saved scope-size bounds
+[{"effect":"gain","name":"YES","amount":0.2,"db":-0.05883871454254437,"change":0.039215170455987144,"peak":0.6782434064117366},{"effect":"gain","name":"YES","amount":0.6,"db":-0.5408840321321391,"change":0.2890358354794558,"peak":0.4613067925193801},{"effect":"gain","name":"YES","amount":1,"db":-0.5837442246551667,"change":0.598503452363311,"peak":0.25508638232404307},{"effect":"gain","name":"PIANO","amount":0.2,"db":-0.029281632415167964,"change":0.019395978839085542,"peak":0.7359593993004572},{"effect":"gain","name":"PIANO","amount":0.6,"db":-0.48700068030548316,"change":0.2260010629680556,"peak":0.4996192148374101},{"effect":"gain","name":"PIANO","amount":1,"db":-0.745549220061037,"change":0.4933084170060479,"peak":0.3160487084894804},{"effect":"gain","name":"FOOTSTEPS","amount":0.2,"db":-0.02396433263803463,"change":0.043010381623655926,"peak":0.8120583334709206},{"effect":"gain","name":"FOOTSTEPS","amount":0.6,"db":0.38480015571314247,"change":0.3677815936920337,"peak":0.5213307030077761},{"effect":"gain","name":"FOOTSTEPS","amount":1,"db":1.6235424399462228,"change":0.772595198597645,"peak":0.3980071129539454},{"effect":"gain","name":"SOUL JAZZ CHORD","amount":0.2,"db":-0.030068167827939418,"change":0.02211449283180303,"peak":0.8146947976586739},{"effect":"gain","name":"SOUL JAZZ CHORD","amount":0.6,"db":-0.43253896369442996,"change":0.241068678755782,"peak":0.5420962436298995},{"effect":"gain","name":"SOUL JAZZ CHORD","amount":1,"db":-0.5913587083184082,"change":0.5180548956302761,"peak":0.31228678758884254},{"effect":"wooze","amount":0.1,"spreadCents":0.0875748639090156,"db":0.06077943780999047},{"effect":"wooze","amount":1,"spreadCents":47.484369262872505,"db":-0.03687516543528993},{"effect":"filter","duration":0.005,"low":1981.1344217551073,"high":6946.504422287722,"peak":0.2931534586779145,"jump":0.10186001576956258},{"effect":"filter","duration":0.02,"low":736.0936573418858,"high":6457.21282332342,"peak":0.2613140199276406,"jump":0.025330856043474424},{"effect":"filter","duration":0.1,"low":170.0001422209196,"high":6981.40897538197,"peak":0.2644782112925287,"jump":0.02624990322599284},{"effect":"filter","duration":0.4,"low":170.0000000000183,"high":6999.999828991379,"peak":0.24950832684636737,"jump":0.027997244188213366}]

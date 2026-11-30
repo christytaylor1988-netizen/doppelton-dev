@@ -47,3 +47,17 @@ export function wave(parent,{label,source,get,set,head=false,colour=null}){
  function draw(){const rect=box.getBoundingClientRect();if(!rect.width)return;const dpr=Math.min(devicePixelRatio||1,2);canvas.width=rect.width*dpr;canvas.height=rect.height*dpr;const g=canvas.getContext('2d');g.scale(dpr,dpr);g.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue(colour===null?'--fg':'--wave-'+colour);g.lineWidth=.75;g.beginPath();const s=source();if(s){const a=s.data[0],b=s.data[1];for(let x=0;x<rect.width;x++){let lo=0,hi=0;const step=Math.max(1,Math.floor(a.length/rect.width/6));for(let j=Math.floor(x*a.length/rect.width);j<Math.min(a.length,Math.ceil((x+1)*a.length/rect.width));j+=step){lo=Math.min(lo,a[j],b[j]);hi=Math.max(hi,a[j],b[j]);}g.moveTo(x,rect.height*(.5-hi*.46));g.lineTo(x,rect.height*(.5-lo*.46));}}else{g.moveTo(0,rect.height/2);g.lineTo(rect.width,rect.height/2);}g.stroke();update();}
  update();return {box,draw,update,pointer};
 }
+
+// Navigation only starts on unoccupied workspace, never on a musical control.
+export function pageSwipe(el,current,select){
+ const pages=['channels','master','bounced','mixer','development'];let start=null;
+ el.addEventListener('pointerdown',e=>{start=e.button>0||e.target.closest('button,input,select,a,.dial,.ruler,.wave,[role=slider],.overlay')?null:{id:e.pointerId,x:e.clientX,y:e.clientY};});
+ el.addEventListener('pointerup',e=>{if(!start||start.id!==e.pointerId)return;const dx=e.clientX-start.x,dy=e.clientY-start.y;start=null;if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.8)return;const at=pages.indexOf(current()),next=at+(dx<0?1:-1);if(pages[next])select(pages[next]);});
+ el.addEventListener('pointercancel',()=>start=null);
+}
+
+export function fader(parent,{label,get,set,format,reset}){
+ const wrap=document.createElement('div');wrap.className='fader';const output=document.createElement('output'),rail=document.createElement('div'),dot=document.createElement('span');rail.className='vertical-rail';rail.role='slider';rail.tabIndex=0;rail.setAttribute('aria-label',label);rail.setAttribute('aria-orientation','vertical');rail.setAttribute('aria-valuemin','0');rail.setAttribute('aria-valuemax','100');dot.className='fader-dot';for(let i=0;i<11;i++){const tick=document.createElement('i');tick.style.bottom=(i*10)+'%';rail.append(tick);}rail.append(dot);wrap.append(output,rail);parent.append(wrap);
+ const update=()=>{dot.style.bottom=(get()*100)+'%';output.textContent=format();rail.setAttribute('aria-valuenow',String(get()*100));rail.setAttribute('aria-valuetext',format());},change=v=>{if(rail.getAttribute('aria-disabled')==='true')return;set(Math.max(0,Math.min(1,v)));update();};let drag=null;
+ rail.onpointerdown=e=>{if(e.button>0||rail.getAttribute('aria-disabled')==='true')return;drag={y:e.clientY,v:get(),h:rail.getBoundingClientRect().height};rail.setPointerCapture(e.pointerId);};rail.onpointermove=e=>{if(drag){e.preventDefault();change(drag.v+(drag.y-e.clientY)/drag.h);}};rail.onpointerup=rail.onpointercancel=()=>drag=null;rail.ondblclick=()=>{if(rail.getAttribute('aria-disabled')!=='true'){reset();update();}};rail.onkeydown=e=>{if(['ArrowUp','ArrowDown','Home','End'].includes(e.key)){e.preventDefault();change(e.key==='Home'?0:e.key==='End'?1:get()+(e.key==='ArrowUp'?1:-1)*(e.shiftKey?.001:.01));}};update();return{update,wrap,rail};
+}

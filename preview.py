@@ -13,7 +13,7 @@ except OSError:
     print('Port 4328 is already in use. If DOPPELTON is already running, open http://127.0.0.1:4328/ . Close that preview before launching again.')
     raise SystemExit(1)
 url = f'http://127.0.0.1:{server.server_port}/'
-print(f'DOPPELTON DEV — V0.1\n{url}\nKeep this window open. Press Control-C to stop.', flush=True)
+print(f'DOPPELTON — V0.3 development\n{url}\nKeep this window open. Press Control-C to stop.', flush=True)
 threading.Timer(.4, lambda: webbrowser.open(url)).start()
 try: server.serve_forever()
 except KeyboardInterrupt: pass
