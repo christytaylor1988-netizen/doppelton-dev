@@ -1,0 +1,7 @@
+LOOPOOL V0.2 SAMPLE SOURCES
+
+Three CC0 recorded excerpts retained from the verified V0.1.2 distribution: BIRDS, PIANO, PAPER. Their source URLs and excerpt times are in SAMPLE-MANIFEST.json. The original V0.1.2 licence evidence remains in the baseline recovery.
+
+The other 33 are original compositions and procedural synthesis / physical models, generated reproducibly by make_samples.py. They are dedicated to the public domain under CC0 1.0 by their author, to the extent copyright applies. They are not represented as field recordings or real instrument recordings. Synthetic voice entries are formant models, not recordings of a person. Notifications use original generic patterns, not branded melodies.
+
+CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/

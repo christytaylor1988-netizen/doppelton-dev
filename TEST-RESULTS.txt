@@ -1,0 +1,6 @@
+DOPPELTON DEV V0.1
+49 audio/data regression checks passed.
+Development layout/accent/filter/isolation checks passed.
+Scope, gesture and storage suites passed.
+300-second combined-effects stress passed; exact 180-second post-effects output capture verified.
+Details: VALIDATION.txt and tests/stress-results.json.
