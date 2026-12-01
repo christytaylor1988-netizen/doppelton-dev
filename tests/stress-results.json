@@ -2,34 +2,34 @@
   "secondsRendered": 300,
   "sampleRate": 48000,
   "frames": 14400000,
-  "wallSeconds": 87.64763708299999,
+  "wallSeconds": 98.494538166,
   "callbackMs": {
-    "median": 0.6895000000004075,
-    "p99": 1.9735839999993914,
-    "p999": 5.158125000001746,
-    "max": 212.77787499999977,
-    "overDeadline": 427,
+    "median": 0.8075000000026193,
+    "p99": 1.7281669999938458,
+    "p999": 2.769709000000148,
+    "max": 49.08879199999501,
+    "overDeadline": 133,
     "deadline": 2.6666666666666665
   },
   "peak": 0.7520000338554382,
-  "dcMean": 0.00002414394167972378,
-  "rms": 0.21149845646396595,
+  "dcMean": -0.00001636651225108067,
+  "rms": 0.2288875386417154,
   "mixFrames": 8640000,
   "mixBytes": 34560000,
   "pcmMismatch": 0,
   "heapFirst": {
-    "rss": 80412672,
-    "heapTotal": 17891328,
-    "heapUsed": 13754440,
-    "external": 14089797,
-    "arrayBuffers": 6177371
+    "rss": 80379904,
+    "heapTotal": 17629184,
+    "heapUsed": 14019312,
+    "external": 14096773,
+    "arrayBuffers": 6184347
   },
   "heapLast": {
-    "rss": 124420096,
-    "heapTotal": 90849280,
-    "heapUsed": 27961360,
-    "external": 13527318,
-    "arrayBuffers": 5613751
+    "rss": 140214272,
+    "heapTotal": 91635712,
+    "heapUsed": 53535792,
+    "external": 13534294,
+    "arrayBuffers": 5620727
   },
-  "note": "Offline Node stress; Four loops with independent pulse, both pair FX banks and downstream ALL running all seven effects, extreme 5ms reverse/pitch, all reverb types/patterns, group mute and live changes. Does not establish physical iPhone real-time performance."
+  "note": "Offline Node stress; Four loops with independent hard/soft pulse and channel tone/send amounts, both pair FX banks and downstream ALL running all seven effects, extreme 5ms reverse/pitch, all reverb types/patterns, group mute and live changes. Does not establish physical iPhone real-time performance."
 }

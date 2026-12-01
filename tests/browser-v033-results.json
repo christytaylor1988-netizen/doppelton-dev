@@ -1,0 +1,34 @@
+{
+  "version": "0.3.3",
+  "date": "2026-12-01",
+  "browser": "Chrome on Mac through browser UI",
+  "viewports": [
+    [
+      375,
+      548
+    ],
+    [
+      320,
+      480
+    ]
+  ],
+  "checks": [
+    "All four built-in HUM allocation: mixer levels 25% each",
+    "Six mixer modes visible; individual REVERB amount retained when switching to DISTORTION and back",
+    "SHAPE End gives HARD; PULSE I step gives 1/1; both retained after mode changes",
+    "I+II bounce rendered once to III+IV; review shows five seconds and six destination choices",
+    "Occupied pair requires CONFIRM REPLACE; UNDO reports restored previous state",
+    "ROWS with individual waves and STRIPS with stacked waves render",
+    "320x480 mixer PULSE: document width/height match viewport; nav and transport fit",
+    "Custom mixer colour #aabbcc, colour coding OFF and ROWS persist through reload; reset restored defaults",
+    "Stereo two-second WAV imported from local chooser, end trimmed, IV selected and accepted",
+    "Initial microphone preparation and CANCEL checked; permission remained pending",
+    "No captured Chrome console warnings/errors during workflow"
+  ],
+  "unverified": [
+    "Physical iPhone/Safari",
+    "Fresh microphone permission grant and real microphone acoustics in this session",
+    "Subjective headphone listening quality",
+    "Sustained mobile real-time performance"
+  ]
+}

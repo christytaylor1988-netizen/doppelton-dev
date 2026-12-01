@@ -27,6 +27,6 @@ console.log('PASS both group mutes preserve individual states; all four replacem
 console.log('PASS selectable stereo source taps and eight unity-gain float32 bounce generations');
 // High pair-only FX peaks are reported for one-time offline headroom adjustment.
 {const m=machine();load(m,0,[signal(60,.7),signal(60,.7)]);m.send({type:'fx',i:4,params:{...fxDefaults(),effects:['eq'],eqLow:12}});m.run();messages=[];m.send({type:'capture',kind:'bounce',source:0});m.run(.5);m.send({type:'capture-stop'});const c=messages.find(x=>x.type==='captured');assert.ok(c.trimGain<1);assert.ok(Math.max(...c.l.slice(0,c.n))*c.trimGain<=.940001);}
-const app=fs.readFileSync(new URL('../app.js',import.meta.url),'utf8');assert.ok(app.includes('CONFIRM REPLACE '));assert.ok(app.includes('groupMuted:[...groupMuted],pulseDepth,fxStates:'));
+const app=fs.readFileSync(new URL('../app.js',import.meta.url),'utf8');assert.ok(app.includes('CONFIRM REPLACE '));assert.ok(app.includes('groupMuted:[...groupMuted],pulseDepth,pulseShape,fxStates:'));
 const choose=app.slice(app.indexOf('for(let bus=0;bus<3;bus++)$(\'#fx-bus-\'+bus).onclick'));assert.ok(choose.startsWith("for(let bus=0;bus<3;bus++)$('#fx-bus-'+bus).onclick=()=>{fxBus=bus;masterState=fxStates[bus];buildMaster();refreshGlobal();};"));
 fs.writeFileSync(new URL('routing-v032-results.json',import.meta.url),JSON.stringify(report,null,2));console.log(report);
