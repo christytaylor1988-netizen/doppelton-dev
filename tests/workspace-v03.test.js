@@ -13,7 +13,7 @@ const phase=m.tapes[0].p.phase;const data=[bounced.l,bounced.r];m.send({type:'lo
 const p=m.tapes.map(t=>({...t.p}));m.send({type:'group-mute',value:true});settle(m);assert.deepEqual(m.tapes.map(t=>t.p.mute),p.map(t=>t.mute));assert.deepEqual(m.tapes.map(t=>t.p.volume),p.map(t=>t.volume));
 // With originals gated, even extreme master changes cannot process III/IV.
 const x=make(),y=make();for(const o of [x,y]){o.send({type:'load-pair',start:2,data:source,params:[{...fresh(),volume:.5},{...fresh(),volume:.5}],play:true});o.send({type:'group-mute',value:true});settle(o);}x.send({type:'fx',i:4,params:{effects:['pitch','echo','reverb','wooze','eq','chopper'],pitch:12,reverb:1,echo:1,wooze:1,eqLow:12,eqMid:-12,eqHigh:12,chop:1}});for(let b=0;b<500;b++){x.step();y.step();assert.deepEqual(x.out,y.out);}
-console.log('PASS III/IV paired heads, original state retained, reversible group mute, baked bounce bypasses master FX');
+console.log('PASS III/IV paired heads, original state retained, reversible group mute, pair I/II FX leave III/IV unchanged');
 const before=source[0].slice();const cropped=cropSource({data,rate},.2,.6);assert.equal(cropped.data[0].length,rate*2);assert.equal(cropped.start,0);assert.equal(cropped.end,1);assert.deepEqual(source[0],before);
 const f=make();f.send({type:'load',i:0,data:source,params:fresh(),play:true});settle(f);f.send({type:'load',i:0,data:source,params:fresh(),play:true});settle(f);assert.equal(f.level,1);assert.equal(f.running,true);
 f.send({type:'load-pair',data:source,params:[fresh(),fresh()],play:true});for(let j=0;j<12;j++)f.step();assert.ok(f.level<.02);settle(f);assert.equal(f.level,1);
