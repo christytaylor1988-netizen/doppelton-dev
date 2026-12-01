@@ -82,3 +82,11 @@ body[data-layout=rows] .inline-pitch{position:absolute;left:0;top:calc(50% + 32p
 body[data-layout=strips] .channel-heading{gap:3px;padding:0 1px}body[data-layout=strips] .channel-heading .inline-pitch{margin:0;height:18px;flex:0 1 auto}body[data-layout=strips] .channel-heading .inline-pitch button{font-size:7px;padding:2px 2px}
 .volume-section .ruler{height:24px}@media(max-height:570px){.volume-section .control-label{line-height:12px}.volume-section .ruler{height:20px}}
 .performance-page>.actions:last-child button:before{inset:0}
+
+/* V0.3.2: selectors share the existing performance workspaces. */
+#master-wave-section{flex-basis:70px;display:flex;flex-direction:column;gap:3px}#fx-routing{flex:0 0 28px}#fx-routing button{font-size:11px}#master-waveform{flex:1;min-height:0;height:32px}
+#mixer-workspace{grid-template-rows:auto minmax(0,1fr);gap:10px}#mixer-controls{grid-column:1/-1;min-width:0}#mixer-mode{height:30px}#mixer-mode button{font-size:12px}#pulse-depth-section{padding:8px 6px 0;height:49px}#pulse-depth-section .ruler{height:27px}.group-mute-badge{height:10px;flex:0 0 10px;font-size:7px;line-height:10px;white-space:nowrap}.mixer-channel{gap:9px}.group-muted .dial,.group-muted .wave,.group-muted .fader{opacity:.48}.empty-channel .dial,.empty-channel .wave{opacity:.35}
+#bounce-preferences{width:min(360px,90vw);display:grid;gap:10px}#bounce-preferences p,#bounce-review-target p{font-size:11px;text-align:center;margin:4px 0}#bounce-review-target{margin:8px 0}#bounce-preferences button,#bounce-review-target button{font-size:13px;min-height:40px}#capture-hint{max-width:340px;padding:0 14px}
+body[data-layout=strips] :is(#loops,#bounce-loops){position:relative}body[data-layout=strips] .loop+.loop{padding-left:0;border-left:0}body[data-layout=strips] :is(#loops,#bounce-loops):before{content:'';position:absolute;left:50%;top:0;bottom:0;width:1px;background:color-mix(in srgb,var(--fg) 22%,transparent);pointer-events:none}
+.aligned-wave .reverse{right:0;width:20px;min-width:20px}.aligned-wave>span{left:0;width:21px;text-align:center}
+@media(max-height:570px){#master-wave-section{flex-basis:60px}#fx-routing{flex-basis:26px}#mixer-workspace{gap:8px;padding-top:4px}.mixer-channel{gap:6px}#pulse-depth-section{height:43px;padding-top:4px}}

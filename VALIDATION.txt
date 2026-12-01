@@ -1,55 +1,70 @@
-DOPPELTON development V0.3.1 — 30 November 2026
-Baseline: source 6d6376f; published V0.3 tree cc56a63. Baseline ZIP saved before edits.
+DOPPELTON development V0.3.2 — 1 December 2026
+Baseline: published 6ca8a217d42067149a10a6932db3067be62d967e,
+matching source d36e482. Full baseline ZIP and Git tag created before edits.
 
 Automated validation
-- Eight Node test files: existing pitch/speed/pan/reverse/fades, destructive trim,
-  storage, gestures, scope, preference migration, bounce routing and mix capture.
-- INSTANT and COUNTDOWN scheduled sample-exactly, including all-silent input.
-  Countdown: 3 quarter-note intervals at 80 BPM (2.25 s), not four rising counts.
-  Capture begins at GO and stops after exactly 240000 samples at 48 kHz.
-  Early STOP, CANCEL and exclusion of all preceding countdown frames passed.
-- EQ at -12/0/+12 dB: response within 0.1 dB at 35 Hz / 1 kHz / 16 kHz.
-  Shelf corners 180 Hz / 4 kHz; mid peak 1 kHz, Q .75. Exact neutral bypass.
-- Distortion: 72 combinations of DRIVE 0/.5/1, TONE 0/.5/1 and AMOUNT .5/1
-  on YES, PIANO, FOOTSTEPS and SOUL JAZZ CHORD. Post-settling RMS change
-  -1.45 to +0.35 dB; peak <0.90, measured before any safety limiter.
-  Distortion amount zero is exact bypass. Latency-aligned blend avoids phase
-  cancellation from its oversampling filters. Parameter-step test peak 0.946.
-- 440 Hz harmonic ratio rises from 0.0033 to 0.414 with DRIVE. Selected alias
-  components of a 9 kHz stress tone are 19.7 dB lower than naive saturation.
-  This is a controlled spectral comparison, not a claim of zero aliasing.
-- ROOM/HALL/SPRING impulse responses have different early/late energy and
-  decay profiles. Hall-to-spring switch retains the previous hall tail.
-- WOOZE unchanged: low/high modulation spread 0.088/47.48 cents and output
-  changes +0.06/-0.04 dB on the test tone.
-- Five-minute offline stress: four source readers, all seven master effects,
-  reverb type changes, extreme pitch/reverse/5 ms loops, mutes and removals.
-  Complete 180-second stereo mix matches output PCM exactly; no non-finite
-  samples or output overload. Peak 0.752 at 80% master volume. Details in
-  tests/stress-results.json. Median block 0.406 ms, p99 1.525 ms against a
-  2.667 ms block. 278/112500 host-timed blocks exceeded that deadline;
-  this offline test does not establish real-time iPhone performance.
+- Nine Node test files pass: existing speed/pitch/pan/reverse/fades, exact
+  microphone scheduling, five-second silence capture, destructive trimming,
+  storage, gestures, scope, preferences, sound quality and new routing/pulse.
+- 60 pulse timing cases: every subdivision at different speeds and lengths;
+  all five depth landmarks; smooth subdivision/OFF/SYNC changes. Maximum
+  adjacent gain step 0.001614 in the tested transition sequence.
+- Both pair processors and ALL retain independent parameters. Pair A cannot
+  affect pair B; ALL follows their sum. Neutral banks leave audio unchanged.
+- Both group gates preserve individual mute/volume settings. Replacing any
+  one of four destinations leaves other source and pulse heads running and
+  does not initiate a global fade. Pending SYNC resets source/pulse phases.
+- Eight successive stereo float32 ALL bounces at unity destination gain:
+  cumulative test-tone RMS change -0.0448 dB. Listening volume is excluded.
+  Pair capture excludes ALL; stereo differences survive. Hot pair captures
+  carry one linear peak adjustment instead of cumulative fixed attenuation.
+- Previous EQ response, 72 distortion level combinations, reverb impulse/tail,
+  WOOZE, antialiasing and neutral bypass checks rerun and pass unchanged.
+- Five-minute offline stress: four sources, independent pulses, three FX
+  banks simultaneously running all seven effects, extreme 5 ms reverse/pitch,
+  all reverb types, group mutes and live parameter changes. Output is finite;
+  peak 0.752 at 80% volume. Complete 180-second stereo mix matches the output
+  PCM exactly: 8640000 frames, 34560000 bytes, zero mismatches.
+  Host-timed median callback 0.690 ms; p99 1.974 ms; p99.9 5.158 ms.
+  427 / 112500 callbacks exceeded a 2.667 ms block budget; maximum 212.8 ms.
+  This includes host scheduling/GC and is not proof of real-time safety.
+  Sustained extreme settings on iPhone require physical device testing.
+  Detailed measurements: tests/routing-v032-results.json,
+  tests/stress-results.json and retained sound-quality JSON reports.
 
-Chrome UI validation
-- 320x480 and 375x548 viewport emulation, ROWS/STRIPS, individual/stacked
-  waveforms, persistent selectors, slider mode, always-vertical EQ, nav.
-- ROWS at 375x548: waveform edges exactly match outer dial edges;
-  above/below gaps both 19.5 px for I/II and 19.25 px for III/IV.
-- Local generated microphone-stream fixture: INSTANT and COUNTDOWN/beeps,
-  five-second review, LISTEN, trim to three seconds, named SAVE SAMPLE,
-  USE SAMPLE, full-width regenerated waveforms, cancellation retaining the
-  accepted composition. Saved source is accessible after reload.
-- Live DSP sample playback, simultaneous EQ/distortion/reverb, switching
-  effects/pages, bounce acceptance into III/IV, mixer, short named mix recording
-  and saved mix listing passed; no browser JavaScript errors observed.
-- Existing colour preference migration preserves old filter/gain ring colours
-  under EQ/DISTORTION. No stable website files or settings were modified.
+Chrome workflow and geometry checks
+- 320x480 and 375x548 viewport emulation. STRIPS/ROWS, STACKED/INDIVIDUAL,
+  dial and slider styles. Performance document does not scroll in tested
+  layouts; mixer mode/depth/faders and three-control FX remain accessible.
+- Measured waveform centre equals dial-column centre for all four layout
+  combinations on I/II, and checked III/IV visually and geometrically.
+  Labels and arrows are outside the measured waveform area.
+- HUM sample, stereo bounce capture/review, early stop, all four destination
+  choices, IV populated while III is empty, replacement confirmation,
+  replacing I/II, UNDO and restoration checked through the actual interface.
+- Independent FX-bank selection retains changed values. PULSE I 1/1 and IV
+  1/32 survive switching to VOLUME and back; bounced IV volume is 100%.
+- Individual IV mute survives reciprocal group mute/unmute across pages.
+  Group mute I/II is independent. Page I's reciprocal control is hidden until
+  III or IV has audio. UNDO remains accessible for a bounce replacing I/II
+  even when the second pair is empty.
+- Live sample playback, page/layout switches and all new selectors produced
+  no observed browser JavaScript errors. Performance controls retain their
+  existing touch-action and gesture exclusion; physical touch not tested.
+- Stable website and other projects were not edited. No personal audio is
+  included in the repository or recovery ZIP.
 
-Unverified / practical limits
-Physical iPhone/Safari, real microphone permission prompts and room acoustics,
-headphone/speaker listening, subjective musical quality, background interruptions,
-and actual iPhone CPU/battery performance remain unverified. Chrome's real
-microphone prompt remained pending; it was cancelled, then UI recording was
-verified using a generated local stream. No personal recording was uploaded.
-Very short loops/extreme pitch shifts retain the existing time-stretch texture.
-Reverb/distortion quality is supported by objective tests, not a listening claim.
+Limits / unverified
+Physical iPhone/Safari, sustained device CPU/battery behaviour, real microphone
+permission/acoustics, background interruptions and subjective headphone/speaker
+listening remain unverified in this update. The offline timing spikes above mean
+extreme simultaneous settings cannot be claimed glitch-free on iPhone.
+Very short loops / extreme shifts retain the existing time-stretch texture.
+At tiny loop durations, high pulse subdivisions intentionally enter audio-rate
+amplitude modulation. Bus pitch latency accumulates through pair + ALL.
+Effects in a destination bank remain active after accepting a bounce; repeated
+FX processing is creative and is not a bit-perfect neutral copy. ALL captures
+retain the original DC/safety stage; hot pair-only captures use linear scaling.
+UNDO restores parameters and source/head state, not a historic reverb delay line.
+Recording/local-storage algorithms are unchanged and their automated regressions
+pass; physical microphone recording was not repeated for this routing update.
