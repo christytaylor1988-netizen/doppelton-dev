@@ -1,7 +1,7 @@
 export const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export const speedFrom=x=>x<.5?1-.75*(1-2*x)**3:1+(2*x-1)**3;
 export const speedTo=v=>v<1?(1-Math.cbrt((1-v)/.75))/2:(1+Math.cbrt(v-1))/2;
-export const fresh=()=>({speed:1,start:0,end:1,reverse:false,pan:0,phase:0,preservePitch:true,pitch:0,pitchOn:false,volume:Math.SQRT1_2,mute:false,pulse:0,pulsePhase:0,effects:[],reverb:0,character:.4,echo:0,time:.38,feedback:.5,ping:false,wooze:0,chop:0,chopRate:3,chopPattern:0});
+export const fresh=()=>({speed:1,start:0,end:1,reverse:false,pan:0,phase:0,preservePitch:true,pitch:0,pitchOn:false,volume:Math.SQRT1_2,mute:false,pulse:0,pulsePhase:0,mixReverb:0,mixEcho:0,mixDistortion:0,mixFilter:1,effects:[],reverb:0,character:.4,echo:0,time:.38,feedback:.5,ping:false,wooze:0,chop:0,chopRate:3,chopPattern:0});
 function interpolate(d,x){x=clamp(x,0,d.length-1);const i=Math.floor(x);return d[i]+(d[Math.min(i+1,d.length-1)]-d[i])*(x-i);}
 export class Tape {
  constructor(rate){this.rate=rate;this.smoothing=1-Math.exp(-1/(rate*.015));this.data=null;this.p=fresh();this.speed=1;this.pan=0;this.old=null;this.fade=0;this.reference=new Float64Array(32);this.left=0;this.right=0;}
