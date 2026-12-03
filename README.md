@@ -1,3 +1,7 @@
+# DOPPELTON V0.3.5 — BRUCK UP live fragments
+
+See [controls](V035-CONTROLS.md) and [verification](V035-VERIFICATION.md). The portable recovery includes source, Git history, a Mac launcher and recorded performance examples.
+
 # DOPPELTON — LIE020
 
 Experimental development edition V0.3.4. [Open the instrument](https://christytaylor1988-netizen.github.io/doppelton-dev/).
