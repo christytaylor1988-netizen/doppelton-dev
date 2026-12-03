@@ -2,13 +2,13 @@
   "secondsRendered": 300,
   "sampleRate": 48000,
   "frames": 14400000,
-  "wallSeconds": 107.741736458,
+  "wallSeconds": 132.326226583,
   "callbackMs": {
-    "median": 0.8492499999993015,
-    "p99": 2.3862910000007105,
-    "p999": 6.392708999999741,
-    "max": 95.95570900000166,
-    "overDeadline": 816,
+    "median": 0.943541999993613,
+    "p99": 3.9756670000060694,
+    "p999": 11.078874999991967,
+    "max": 112.2913750000007,
+    "overDeadline": 3478,
     "deadline": 2.6666666666666665
   },
   "peak": 0.7520000338554382,
@@ -18,16 +18,16 @@
   "mixBytes": 34560000,
   "pcmMismatch": 0,
   "heapFirst": {
-    "rss": 81477632,
-    "heapTotal": 17629184,
-    "heapUsed": 12237256,
+    "rss": 80019456,
+    "heapTotal": 17367040,
+    "heapUsed": 13161648,
     "external": 14100309,
     "arrayBuffers": 6184311
   },
   "heapLast": {
-    "rss": 124338176,
-    "heapTotal": 91635712,
-    "heapUsed": 38881832,
+    "rss": 123617280,
+    "heapTotal": 92160000,
+    "heapUsed": 34995064,
     "external": 13939965,
     "arrayBuffers": 6023927
   },

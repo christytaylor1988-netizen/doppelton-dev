@@ -1,0 +1,12 @@
+{
+  "monoFrames": 72192,
+  "monoOnsets": [
+    6096,
+    39184
+  ],
+  "monoRoundtripPCM": "exact",
+  "polyPeak": 0.22913038730621338,
+  "polyVoices": 4,
+  "nativeScheduledTiming": true,
+  "physicalDevice": false
+}
