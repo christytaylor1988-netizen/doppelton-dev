@@ -1,5 +1,5 @@
-DOPPELTON V0.3.3
-10 automated Node test files passed; 0 failed.
-Five-minute four-channel DSP stress and complete three-minute mix PCM comparison passed.
-133 offline callbacks exceeded block budget; physical iPhone performance is unverified.
-See VALIDATION.txt and tests/*-results.json for measurements and browser checks.
+DOPPELTON V0.3.4
+Full 15-file test run: PASS, 0 failures, including five-minute stress.
+Final five BRUCK test files: PASS, 0 failures (includes added dense-render test).
+Browser gesture/storage fixture: 9 checks PASS.
+See VALIDATION.txt for actual workflows, measurements and outstanding physical-device tests.

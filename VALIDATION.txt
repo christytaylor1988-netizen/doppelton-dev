@@ -1,62 +1,57 @@
-DOPPELTON development V0.3.3 — 1 December 2026
-Baseline: published 6df834cba8d7dbfa7e2d7361ed467c5ccf5d15df.
-Full baseline ZIP and checkpoint-v032-before-performance-mixer tag preceded edits.
-Stage A checkpoint: 13e70e02e3b3b52e21cf4d00f0a76d25966e83eb.
+DOPPELTON development V0.3.4 — 3 December 2026
+Baseline: published f3731519a64c0069c8f61eb07635f37fde3401a7.
+Complete baseline checkpoint and checkpoint-v033-before-bruck-up tag preceded edits.
+Stages A–E have individual commits and complete recovery ZIPs; Stage F follows final checks.
+Existing dsp.js, fx.js, room.js, reverb.js, echo.js and capture.js unchanged.
 
 AUTOMATED
-10 Node test files pass, 0 failures. Existing speed, pitch, reverse, stereo,
-fades, capture timing, destructive trimming, local storage, waveform gestures,
-scope, appearance, EQ, distortion, reverb, WOOZE and routing checks retained.
+15 test files passed together (0 failures), including all existing engine/UI/data
+regressions and a five-minute four-channel effects stress render. The five new
+BRUCK test files passed after final hardening (one added after that full run).
+Meaningful assertions include:
+- 300 exact min/max waveform ranges, single-sample transient retention.
+- Exact 530 ms / 25,440-frame phrase, no implicit gaps or fades, bit-exact copies.
+- Exact repeated composition, explicit silence and reverse PCM.
+- SPEED changes pitch; stretch approximately retains 440 Hz across 12 combinations.
+- 12,800 adjacent microfragments: exactly 1,228,800 frames / 25.6 seconds;
+  stereo PCM unchanged, no accumulated scheduling drift; render limits reject overflow.
+- Complete binary project roundtrip retains original float32 PCM and rendered output;
+  missing/truncated/corrupt source references are rejected.
+- Drift, taper, decay and alternating direction; original PCM unchanged.
+- 24-bit stereo WAV headers/frame counts.
 
-New checks:
-- All seven source destination choices. One shared buffer, independent reader
-  controls, equal initial gain splitting. Duplicated source output matches a
-  single source within 1e-7. Pair replacement leaves other heads and pulse
-  phases unchanged without initiating a global fade.
-- HARD pulse at 100% depth: silent fractions 49.92%, 49.67%, 48.70%, 47.40%
-  for 1/1, 1/4, 1/16, 1/32 at a one-second cycle. Maximum adjacent gain step
-  about 0.0409 with rounded 0.8 ms edges. All 25 shape/depth combinations
-  reach the expected minimum/maximum. OFF is transparent after smoothing.
-- Per-channel reverb/echo/distortion/EQ-curve amounts cannot affect an
-  unaffected partner's dry signal. Pair EQ/distortion are not applied twice.
-  FX-page pair amount linking, independent mixer amounts, retained character,
-  downstream ALL EQ and existing room tails verified.
-- Six reciprocal float32 pair bounces: each RMS difference under 0.003 dB,
-  one render shared by two readers at half gain. No cumulative attenuation.
-- Valid/invalid page colour preference migration and defaults checked.
+BROWSER (Chrome on Mac; not physical iPhone)
+- Library HUM chosen silently, 30 ms x4 construction, worker playback, loop and stop.
+- Rapid replacement playback continues; new preview's state survives old source ending.
+- Named sequence/project save, reload and reopen with original source and definitions.
+- Project downloaded, imported with OPEN FILE and reopened successfully.
+- Exported 120 ms WAV verified: 48 kHz, 24-bit stereo, 5,760 frames / 34,604 bytes.
+- Bounce into all four channels, 25% mixer levels, editor still editable on return.
+- Synthetic browser gesture fixture: 9 checks passed, including window movement,
+  two-pointer pinch, pan, freehand, extreme sample zoom, touch-action, and actual
+  IndexedDB creation/replacement/recovery. Native physical pinch remains unverified.
+- Layout observed at 375x548 and 320x480. At 320: document width 320, editor
+  client/scroll width 304, nav top 440/bottom 476. No horizontal overflow.
+  Existing two-channel performance page fits with transport and all six icons visible.
 
-FIVE-MINUTE OFFLINE STRESS
-Four sources; hard/soft pulses; live changes to individual effect amounts;
-both pair banks and ALL running all seven effects, 5 ms loops, reverse,
-extreme pitch, reverb type changes, group mute and simultaneous mix recording.
-48 kHz, 14400000 frames, 98.495 seconds host execution. Finite output; peak
-0.752 at 80% volume; DC mean -0.0000164; RMS 0.22889. The complete 180-second
-stereo recording has 8640000 frames / 34560000 bytes and zero PCM mismatches.
-Callback median 0.808 ms; p99 1.728 ms; p99.9 2.770 ms; maximum 49.089 ms.
-133 / 112500 callbacks exceeded the 2.667 ms budget. Offline host scheduling
-and GC are included: these results do not prove real-time iPhone safety.
+AUDIO STRESS (offline Mac Node)
+300 seconds, 14,400,000 frames; peak 0.752000, RMS 0.228888;
+three-minute captured mix had 0 PCM mismatches.
+Median callback 0.849 ms, p99 2.386 ms, p99.9 6.393 ms; 816 callbacks exceeded
+2.667 ms and worst was 95.956 ms during host execution/GC. This is NOT proof
+of real-time glitch-free iPhone processing. Existing DSP was not rewritten.
+Detailed measurements: tests/stress-results.json and tests/bruck-stress-results.json.
 
-BROWSER
-Chrome UI, 375x548 and 320x480 CSS viewports. Four-way library allocation,
-pair bounce, replacement confirmation, undo, independent mixer values and
-HARD shape, colour edits/reset/persistence, ROWS/individual waves and
-STRIPS/stacked waves checked. Pulse mixer document is exactly 320x480 with
-transport and navigation inside the viewport. Two-second stereo WAV import,
-trim and allocation to IV completed. No captured console warnings/errors.
-See tests/browser-v033-results.json for the exact checks.
-
-LIMITATIONS
-Physical iPhone/Safari, sustained mobile audio, real microphone acoustics,
-and subjective sound quality remain unverified. Microphone preparation and
-cancel were checked, but the local permission request stayed pending; no
-fresh microphone grant/capture is claimed. Exact INSTANT/countdown onset,
-silence, five-second capture and cropping pass the existing automated tests.
-Very short loops/high pulse subdivisions enter audio-rate modulation; hard
-edges soften there. Wet echo/reverb tails continue through source pulse gaps.
-FILTER controls the influence of the pair EQ curve; a neutral EQ has no change.
-Per-channel tone and shared send routing changes combinations compared with
-the old serial pair chain; individual effect algorithms are retained.
-Imports are limited to 20 MB / 30 seconds; decoding formats depend on browser.
-Browser storage can be cleared or exceed quota; download important recordings.
-No claim of physically tested mobile stability or subjective listening quality.
+LIMITATIONS / UNVERIFIED
+- No physical iPhone/Safari test, hardware microphone/permission/acoustics test
+  in this batch, or subjective listening-quality claim.
+- Existing deterministic microphone/capture/trim tests passed; browser integration
+  exercised library, file and channel sources, not a new acoustic recording.
+- Extreme or tiny-fragment stretching is approximate and may produce audible texture.
+- Exact hard cuts can click; optional zero snap / EDGE avoids imposing global smoothing.
+- BRUCK preview is a fixed render; edits apply on the next PLAY, not mid-buffer.
+- Sources max 64 MB/project; render max 3 min/20,000 events; bounce minimum 5 ms.
+- Local storage can be evicted by browsers. Portable project downloads contain
+  all original audio and are the independent recovery path.
+- No tests can establish absence of all hardware underruns or OS interruptions.
 Stable christytaylor.co.uk and other LIE projects were not modified.

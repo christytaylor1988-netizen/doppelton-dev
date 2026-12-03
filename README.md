@@ -1,8 +1,8 @@
 # DOPPELTON — LIE020
 
-Experimental development edition V0.3.3. [Open the instrument](https://christytaylor1988-netizen.github.io/doppelton-dev/).
+Experimental development edition V0.3.4. [Open the instrument](https://christytaylor1988-netizen.github.io/doppelton-dev/).
 
-Five workspaces: original loops I/II; master effects and BOUNCE; bounced loops III/IV; four-channel mixer; Development Options. Performance pages use a fixed viewport. Drag bare workspace horizontally or use the five bottom symbols to change pages. Dial, slider and waveform gestures do not change pages.
+Six workspaces: BRUCK UP fragment composition; original loops I/II; master effects and BOUNCE; bounced loops III/IV; four-channel mixer; Development Options. Performance pages use a fixed viewport. Drag bare workspace horizontally or use the six bottom symbols to change pages. Dial, slider and waveform gestures do not change pages.
 
 Each pair has its own persistent FX bank. Select I + II or III + IV to edit that pair; ALL processes the combined stereo output after both pair banks. Changing the selected bank or page only changes the controls on screen. Existing settings and tails keep running. Reciprocal group mutes act after their pair effects and preserve individual mutes and levels. Shared ALL echo/reverb tails can naturally finish after a pair is muted. Overall listening volume is applied once at the output.
 
@@ -20,7 +20,11 @@ Local IMPORT AUDIO supports browser-decodable WAV, MP3 and M4A, up to 20 MB and 
 
 Microphone: permission and preparation first, remembered INSTANT or COUNTDOWN method, up to five seconds including silence, then dry review. INSTANT starts when RECORD is pressed on the ready screen. COUNTDOWN displays 3–2–1 at 80 BPM and starts capturing exactly at GO; the independently remembered optional beep ends before capture. No sound detector or pre-roll is used. CANCEL is always available before acceptance. SAVE and USE crop the actual buffer; unused audio disappears from the active waveforms. Named samples and three-minute stereo mix recordings remain in this browser on this device; DOWNLOAD WAV provides a portable copy. Private recordings are never uploaded.
 
-Development Options retain Helvetica. Five subtle page accents have independent colour pickers, ON/OFF and RESET PAGE COLOURS. These are saved with the existing appearance preferences, and do not affect audio. Appearance, section order, layouts, dial/slider style, scope modes and height, colours, seven FX ring colours, waveform colours, fonts, dial size and secondary-control visibility are saved locally. Continuous transport strips, navigation dividers and larger effect labels preserve dial space. Waveform centres match the dial-column centres in ROWS and STRIPS, with labels and reverse buttons occupying separate outer gutters. PITCH FOLLOW sits beside the channel heading to reclaim dial height. Controls clamp to available space. Appearance resets do not alter the composition. Existing development recordings are retained; the stable website has separate storage and is unchanged.
+Development Options retain Helvetica. Six subtle page accents have independent colour pickers, ON/OFF and RESET PAGE COLOURS. These are saved with the existing appearance preferences, and do not affect audio. Appearance, section order, layouts, dial/slider style, scope modes and height, colours, seven FX ring colours, waveform colours, fonts, dial size and secondary-control visibility are saved locally. Continuous transport strips, navigation dividers and larger effect labels preserve dial space. Waveform centres match the dial-column centres in ROWS and STRIPS, with labels and reverse buttons occupying separate outer gutters. PITCH FOLLOW sits beside the channel heading to reclaim dial height. Controls clamp to available space. Appearance resets do not alter the composition. Existing development recordings are retained; the stable website has separate storage and is unchanged.
+
+## BRUCK UP
+
+See BRUCK-UP-GUIDE.md for selecting microfragments, constructing sequences, composing, saving and bouncing. Open BRUCK-EXAMPLES.bruck using OPEN FILE on the first page for three editable studies with original audio. The accompanying WAVs are 24-bit reference renders. BRUCK UP may scroll; the existing performance pages remain fixed. Its offline renderer runs in a worker and does not replace the live four-channel DSP.
 
 ## Mac preview and recovery
 

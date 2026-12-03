@@ -50,9 +50,9 @@ export function wave(parent,{label,source,get,set,head=false,colour=null}){
 
 // Navigation only starts on unoccupied workspace, never on a musical control.
 export function pageSwipe(el,current,select){
- const pages=['channels','master','bounced','mixer','development'];let start=null;
+ const pages=['bruck','channels','master','bounced','mixer','development'];let start=null;
  el.addEventListener('pointerdown',e=>{start=e.button>0||e.target.closest('button,input,select,a,.dial,.ruler,.wave,[role=slider],.overlay')?null:{id:e.pointerId,x:e.clientX,y:e.clientY};});
- el.addEventListener('pointerup',e=>{if(!start||start.id!==e.pointerId)return;const dx=e.clientX-start.x,dy=e.clientY-start.y;start=null;if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.8)return;const at=pages.indexOf(current()),next=at+(dx<0?1:-1);if(pages[next])select(pages[next]);});
+ el.addEventListener('pointerup',e=>{if(!start||start.id!==e.pointerId||current()==='bruck')return;const dx=e.clientX-start.x,dy=e.clientY-start.y;start=null;if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.8)return;const at=pages.indexOf(current()),next=at+(dx<0?1:-1);if(pages[next])select(pages[next]);});
  el.addEventListener('pointercancel',()=>start=null);
 }
 

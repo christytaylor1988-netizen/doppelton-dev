@@ -1,0 +1,2 @@
+import {renderBruck} from './bruck-core.js';
+const bruckWorkerSources=new Map();self.onmessage=({data:m})=>{try{if(m.type==='sources'){bruckWorkerSources.clear();for(const s of m.sources)bruckWorkerSources.set(s.id,s);return;}if(m.type==='render'){const result=renderBruck(m.doc,bruckWorkerSources,m.target,m.rate);self.postMessage({id:m.id,result},result.data.map(x=>x.buffer));}}catch(e){self.postMessage({id:m.id,error:e.message});}};
