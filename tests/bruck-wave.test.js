@@ -1,0 +1,4 @@
+import assert from 'node:assert/strict';import {BruckPeaks,bruckBounds,bruckZero} from '../bruck-wave.js';
+const a=Float32Array.from({length:8193},(_,i)=>Math.sin(i*.13)*.5),b=a.map((x,i)=>i===7733?1:-x*.4),p=new BruckPeaks([a,b]);
+for(let i=0;i<300;i++){const start=(i*37)%a.length,end=Math.min(a.length,start+1+(i*127)%3000);let lo=Infinity,hi=-Infinity;for(let j=start;j<end;j++){lo=Math.min(lo,a[j],b[j]);hi=Math.max(hi,a[j],b[j]);}assert.deepEqual(p.range(start,end),[lo,hi]);}
+assert.equal(p.range(7700,7800)[1],1);assert.deepEqual(bruckBounds(-20,999,100),{a:0,b:100});assert.deepEqual(bruckBounds(99,99,100),{a:99,b:100});assert.equal(bruckZero([new Float32Array([.1,.2,-.1,-.2])],1,2),2);console.log('PASS 300 exact waveform ranges, single-sample transient retention, sample boundary clamping and zero snapping');
